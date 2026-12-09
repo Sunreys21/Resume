@@ -1,0 +1,2039 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Jumier Rey U. Cabañero — Computer Engineering Portfolio</title>
+
+  <!-- Symmetrical Browser Favicon (64x64 Grid, Exact Center at 32,32 — Warm Obsidian & Crimson/Sand Palette) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%237f1d1d'/%3E%3Cstop offset='100%25' stop-color='%23090808'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='url(%23g)' stroke='%23d8c7b8' stroke-width='2'/%3E%3Ctext x='32' y='41' text-anchor='middle' fill='%23ffffff' font-family='Inter,Arial,sans-serif' font-weight='900' font-size='26' letter-spacing='-1'%3EJC%3C/text%3E%3C/svg%3E" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Inter (300 italic, 400-900) & Inter Tight (600-900) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,600;0,700;0,800;0,900;1,700&family=Inter:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,300;1,400&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            tight: ['"Inter Tight"', '"Inter"', 'sans-serif'],
+          },
+          colors: {
+            obsidian: {
+              950: '#090808',
+              900: '#121010',
+              800: '#171414',
+            },
+            crimson: {
+              950: '#1a0709',
+              900: '#3b0d11',
+              800: '#7f1d1d',
+              700: '#991b1b',
+              600: '#b91c1c',
+              500: '#dc2626',
+            },
+            sand: {
+              200: '#e7d8c9',
+              300: '#d8c7b8',
+              400: '#bfa895',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg-base: #090808;
+      --border-hairline: rgba(214, 198, 184, 0.14);
+      --border-strong: rgba(216, 199, 184, 0.42);
+      --text-primary: #ffffff;
+      --text-secondary: #e5e0dc;
+      --text-muted: #a8a29e;
+      --accent-sand: #d8c7b8;
+      --accent-cream: #e7d8c9;
+      --accent-crimson: #991b1b;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    /* Warm Obsidian-Black, Espresso-Charcoal & Deep Crimson/Burgundy Gradient */
+    body {
+      background-color: #090808;
+      background-image:
+        radial-gradient(ellipse 85% 42% at 50% 2%, rgba(59, 13, 17, 0.55) 0%, rgba(26, 7, 9, 0.34) 42%, rgba(18, 16, 16, 0.12) 70%, transparent 100%),
+        radial-gradient(ellipse 65% 38% at 88% 58%, rgba(59, 13, 17, 0.24) 0%, transparent 72%),
+        linear-gradient(180deg, #1a0709 0%, #121010 24%, #0d0b0b 58%, #090808 100%);
+      background-attachment: fixed;
+      color: var(--text-primary);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Warm Espresso-Charcoal Glass Surfaces */
+    .editorial-card {
+      background: linear-gradient(160deg, rgba(23, 20, 20, 0.88) 0%, rgba(18, 16, 16, 0.92) 55%, rgba(9, 8, 8, 0.96) 100%);
+      backdrop-filter: blur(12px);
+      border: 1px solid var(--border-hairline);
+      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .editorial-card:hover {
+      border-color: var(--border-strong);
+      box-shadow: 0 24px 48px -18px rgba(153, 27, 27, 0.28);
+    }
+
+    /* Deep Burgundy-to-Obsidian Statement Panel */
+    .crimson-gradient-panel {
+      background: linear-gradient(155deg, rgba(153, 27, 27, 0.45) 0%, rgba(59, 13, 17, 0.72) 48%, rgba(9, 8, 8, 0.96) 100%);
+      border: 1px solid rgba(216, 199, 184, 0.24);
+    }
+
+    /* Warm Charcoal Interactive Pills */
+    .elevated-pill {
+      background: rgba(23, 20, 20, 0.85);
+      border: 1px solid rgba(214, 198, 184, 0.18);
+      transition: all 0.2s ease;
+    }
+
+    .elevated-pill:hover {
+      border-color: #d8c7b8;
+      background: rgba(59, 13, 17, 0.48);
+    }
+
+    /* Full-Bleed Composite Hero Banner Grounding Fade */
+    .hero-composite-wrapper {
+      -webkit-mask-image: linear-gradient(to bottom, #000000 78%, rgba(0, 0, 0, 0.65) 92%, transparent 100%);
+      mask-image: linear-gradient(to bottom, #000000 78%, rgba(0, 0, 0, 0.65) 92%, transparent 100%);
+    }
+
+    /* Typewriter Blinking Cursor */
+    .type-cursor {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background-color: #d8c7b8;
+      margin-left: 3px;
+      vertical-align: text-bottom;
+      animation: blinkCursor 0.85s steps(2) infinite;
+    }
+    @keyframes blinkCursor {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    /* Horizontal Top Navigation Tab Strip */
+    .nav-tab-btn {
+      color: #e5e0dc;
+      border: 1px solid transparent;
+      transition: all 0.2s ease;
+    }
+    .nav-tab-btn:hover {
+      color: #ffffff;
+      background: rgba(59, 13, 17, 0.42);
+    }
+    .nav-tab-btn.active {
+      color: #ffffff;
+      background: linear-gradient(135deg, #991b1b 0%, #3b0d11 100%);
+      border-color: rgba(216, 199, 184, 0.45);
+      box-shadow: 0 8px 22px -6px rgba(153, 27, 27, 0.55);
+    }
+
+    /* Single-View Section Panels */
+    @keyframes panelFadeUp {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .section-panel {
+      display: none;
+    }
+    .section-panel.active {
+      display: block;
+      animation: panelFadeUp 0.3s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #090808; }
+    ::-webkit-scrollbar-thumb { background: #3b0d11; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #991b1b; }
+  </style>
+</head>
+<body class="antialiased selection:bg-red-900 selection:text-white">
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- ======================================================================= -->
+  <!-- STICKY TOP HORIZONTAL NAVIGATION BAR                                    -->
+  <!-- ======================================================================= -->
+  <header class="sticky top-0 z-40 bg-[#090808]/95 backdrop-blur-md border-b border-[#d6c6b8]/15">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-2.5 lg:py-0 lg:h-16 flex flex-wrap lg:flex-nowrap items-center justify-between gap-y-2.5 gap-x-4">
+      
+      <!-- Left Typography Brand (Clickable to Return to Overview) -->
+      <button onclick="switchSection('overview', true)" class="text-left shrink-0 cursor-pointer group order-1">
+        <span class="font-tight font-extrabold text-[11px] sm:text-xs uppercase tracking-[0.16em] text-white group-hover:text-[#e7d8c9] block leading-tight transition">
+          COMPUTER ENGINEER
+        </span>
+        <span class="font-sans font-semibold text-[10px] uppercase tracking-[0.14em] text-[#d8c7b8] block leading-tight">
+          EMBEDDED &amp; SOFTWARE
+        </span>
+      </button>
+
+      <!-- Mobile Compact Let's Talk Button (< lg only) -->
+      <div class="flex lg:hidden items-center gap-2 shrink-0 order-2">
+        <button
+          onclick="openMessageModal()"
+          class="px-3 py-1.5 rounded-lg bg-[#991b1b] hover:bg-[#b91c1c] border border-[#d8c7b8]/35 text-white font-sans font-bold text-[11px] shadow-md shadow-red-950/50 transition cursor-pointer"
+        >
+          Let's Talk
+        </button>
+      </div>
+
+      <!-- Center Scrollable Tab Strip (Full-Width Row 2 on Mobile, Single-Row Center on Desktop) -->
+      <nav aria-label="Portfolio Sections" class="w-full lg:w-auto order-3 lg:order-2 flex items-center gap-1 sm:gap-1.5 overflow-x-auto no-scrollbar pt-2 lg:pt-0 pb-0.5 lg:py-1 border-t border-[#d6c6b8]/10 lg:border-t-0">
+        <button onclick="switchSection('overview', true)" data-tab="overview" class="nav-tab-btn active px-2.5 sm:px-3.5 py-1.5 rounded-lg font-sans font-semibold text-[11px] sm:text-xs whitespace-nowrap shrink-0 cursor-pointer">
+          Overview
+        </button>
+        <button onclick="switchSection('projects', true)" data-tab="projects" class="nav-tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg font-sans font-semibold text-[11px] sm:text-xs whitespace-nowrap shrink-0 cursor-pointer">
+          Projects <span class="text-[#d8c7b8]/80">(6)</span>
+        </button>
+        <button onclick="switchSection('leadership', true)" data-tab="leadership" class="nav-tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg font-sans font-semibold text-[11px] sm:text-xs whitespace-nowrap shrink-0 cursor-pointer">
+          Leadership <span class="text-[#d8c7b8]/80">(5)</span>
+        </button>
+        <button onclick="switchSection('awards', true)" data-tab="awards" class="nav-tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg font-sans font-semibold text-[11px] sm:text-xs whitespace-nowrap shrink-0 cursor-pointer">
+          Honors &amp; Awards <span class="text-[#d8c7b8]/80">(7)</span>
+        </button>
+        <button onclick="switchSection('certificates', true)" data-tab="certificates" class="nav-tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg font-sans font-semibold text-[11px] sm:text-xs whitespace-nowrap shrink-0 cursor-pointer">
+          Certificates <span class="text-[#d8c7b8]/80">(4)</span>
+        </button>
+        <button onclick="switchSection('references', true)" data-tab="references" class="nav-tab-btn px-2.5 sm:px-3.5 py-1.5 rounded-lg font-sans font-semibold text-[11px] sm:text-xs whitespace-nowrap shrink-0 cursor-pointer">
+          References <span class="text-[#d8c7b8]/80">(7)</span>
+        </button>
+      </nav>
+
+      <!-- Right Availability Status & CTA (Desktop >= lg) -->
+      <div class="hidden xl:flex items-center gap-3 shrink-0 order-3">
+        <span class="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-[#e7d8c9] inline-flex items-center gap-1.5">
+          <span>ENGINEERING &amp; DESIGN</span>
+          <span class="text-[#d8c7b8] text-xs">&#10022;</span>
+        </span>
+        <button
+          onclick="openMessageModal()"
+          class="px-4 py-2 rounded-lg bg-[#991b1b] hover:bg-[#b91c1c] border border-[#d8c7b8]/35 text-white font-sans font-bold text-xs shadow-md shadow-red-950/50 transition cursor-pointer"
+        >
+          Let's Talk
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ======================================================================= -->
+  <!-- FULL-BLEED COMPOSITE HERO BANNER + EDGE-FRAMED TYPOGRAPHY & METRICS     -->
+  <!-- ======================================================================= -->
+  <section class="relative overflow-hidden pt-0 lg:pt-[22rem] pb-8 sm:pb-10 lg:pb-12 lg:min-h-[780px] flex flex-col lg:flex-row lg:items-end">
+    
+    <!-- LAYER 0: UNIFIED PRE-EDITED COMPOSITE HERO BANNER ('Hello I’m.svg') -->
+    <!-- On Mobile (< lg): Unobstructed top 16:10 / 16:9 showcase banner so all 3 faces are clear -->
+    <!-- On Desktop (>= lg): Exact full-bleed background canvas behind lowered edge typography -->
+    <div aria-hidden="true" class="hero-composite-wrapper relative lg:absolute lg:inset-0 w-full aspect-[16/10] sm:aspect-[16/9] lg:aspect-auto lg:h-full pointer-events-none select-none overflow-hidden bg-[#090808]">
+      <img
+        id="hero-composite-img"
+        src="Hello I’m.svg"
+        alt="Jumier Rey U. Cabañero"
+        onerror="handleCompositeHeroFallback(this)"
+        class="w-full h-full object-cover object-top opacity-95"
+      />
+
+      <!-- Mobile Subtle Bottom Grounding Fade (< lg) -->
+      <div
+        class="lg:hidden absolute inset-0"
+        style="background: linear-gradient(180deg, rgba(9, 8, 8, 0.0) 58%, rgba(9, 8, 8, 0.68) 84%, #090808 100%);"
+      ></div>
+
+      <!-- Desktop Bottom-Focused Gradient Scrim (>= lg) -->
+      <div
+        class="hidden lg:block absolute inset-0"
+        style="background:
+          linear-gradient(180deg, rgba(9, 8, 8, 0.14) 0%, rgba(9, 8, 8, 0.0) 24%, rgba(9, 8, 8, 0.0) 44%, rgba(9, 8, 8, 0.72) 66%, rgba(9, 8, 8, 0.96) 90%, #090808 100%),
+          radial-gradient(ellipse 46% 42% at 16% 82%, rgba(9, 8, 8, 0.84) 0%, transparent 100%);"
+      ></div>
+    </div>
+
+    <!-- LAYER 1: FOREGROUND TYPOGRAPHY & FROSTED GLASS METRICS CARD -->
+    <div class="relative z-10 max-w-7xl mx-auto w-full px-4 sm:px-8 -mt-5 sm:-mt-8 lg:mt-0">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-end">
+        
+        <!-- LEFT COLUMN: Compact Lowered Greeting + Bold Name + Subtitle + Bio (5 Cols) -->
+        <div class="lg:col-span-5 space-y-2.5 pb-1 drop-shadow-[0_2px_18px_rgba(0,0,0,0.98)]">
+          <p class="font-sans italic font-light text-base sm:text-xl text-[#e7d8c9] tracking-wide">
+            Hello, I'm
+          </p>
+
+          <h1 class="font-tight font-black text-3xl sm:text-4xl xl:text-[2.95rem] uppercase text-white leading-[0.94] tracking-tight">
+            JUMIER REY<br />CABAÑERO
+          </h1>
+
+          <div class="pt-0.5">
+            <p class="font-sans font-extrabold text-[11px] sm:text-xs uppercase tracking-[0.14em] text-[#d8c7b8]">
+              COMPUTER ENGINEERING &amp; EMBEDDED SYSTEMS
+            </p>
+            <p class="font-sans font-medium text-xs text-[#e7d8c9]/95 mt-0.5 min-h-[1.2rem]">
+              <span id="role-typewriter">IoT, Firmware &amp; UI/UX Systems</span><span class="type-cursor"></span>
+            </p>
+          </div>
+
+          <p class="font-sans font-normal text-xs text-[#e5e0dc] leading-relaxed max-w-md">
+            Computer Engineering student at MSU-IIT specializing in <strong class="text-white font-semibold">embedded systems, IoT architecture, and user-centered software design</strong>. Blending hardware engineering with creative technical leadership to build resilient, human-centric solutions.
+          </p>
+
+          <div class="pt-0.5 flex flex-wrap items-center gap-3">
+            <div class="inline-flex items-center gap-2 text-[10px] font-semibold uppercase tracking-[0.14em] text-[#e5e0dc]">
+              <span class="w-4 h-4 rounded-full bg-[#3b0d11]/90 border border-[#d8c7b8]/50 inline-flex items-center justify-center shrink-0">
+                <!-- Symmetrical 24x24 Centered Globe SVG -->
+                <svg class="w-3 h-3 text-[#e7d8c9] block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"></circle>
+                  <ellipse cx="12" cy="12" rx="4" ry="9"></ellipse>
+                  <line x1="3" y1="12" x2="21" y2="12"></line>
+                </svg>
+              </span>
+              <span>ILIGAN CITY, PHILIPPINES</span>
+            </div>
+          </div>
+
+          <div class="pt-1.5 flex flex-wrap items-center gap-2.5">
+            <button
+              onclick="switchSection('projects', true)"
+              class="px-4 py-2.5 lg:py-2 rounded-lg bg-[#991b1b] hover:bg-[#b91c1c] border border-[#d8c7b8]/35 text-white font-semibold text-xs uppercase tracking-wider shadow-lg shadow-red-950/60 transition inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>EXPLORE BUILDS</span>
+              <i class="fa-solid fa-arrow-right text-[10px] text-[#e7d8c9]"></i>
+            </button>
+            <button
+              onclick="openMessageModal()"
+              class="px-4 py-2.5 lg:py-2 rounded-lg bg-[#090808]/85 hover:bg-[#3b0d11]/70 border border-[#d6c6b8]/25 hover:border-[#d8c7b8] text-[#e7d8c9] hover:text-white font-semibold text-xs uppercase tracking-wider backdrop-blur-md transition inline-flex items-center gap-2 cursor-pointer"
+            >
+              <span>CONNECT</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- CENTER SPACER: Leaves Center Portrait Unobstructed on Desktop (3 Cols) -->
+        <div class="hidden lg:block lg:col-span-3"></div>
+
+        <!-- RIGHT COLUMN: Full-Width 3-Column Metrics Bar on Mobile (< lg), Compact Right Card on Desktop (>= lg) -->
+        <div class="lg:col-span-4 flex flex-col lg:items-end justify-end pb-1">
+          <div class="w-full lg:max-w-[255px] rounded-xl bg-[#0d0a0a]/88 backdrop-blur-md border border-[#d8c7b8]/18 p-4 shadow-[0_20px_45px_rgba(0,0,0,0.9)] space-y-3 lg:space-y-2.5">
+            
+            <div class="flex items-center gap-2.5 pb-2.5 border-b border-[#d6c6b8]/15">
+              <span class="w-7 h-7 rounded-full border border-[#d8c7b8]/35 bg-[#171414] text-[#d8c7b8] flex items-center justify-center text-[11px] shrink-0">
+                &#10022;
+              </span>
+              <p class="font-sans text-[11px] text-[#e5e0dc]/90 leading-snug">
+                Turning hardware, firmware, and design into high-impact systems.
+              </p>
+            </div>
+
+            <!-- Horizontal 3-Column Grid on Mobile (< lg), Vertical Stacked Rows on Desktop (>= lg) -->
+            <div class="grid grid-cols-3 lg:grid-cols-1 gap-2 lg:gap-0 lg:space-y-2">
+              <button onclick="switchSection('awards', true)" class="w-full flex flex-col lg:flex-row items-center lg:items-center justify-center lg:justify-between p-2 lg:p-0 lg:pb-2 rounded-lg lg:rounded-none bg-[#121010]/70 lg:bg-transparent border border-[#d6c6b8]/10 lg:border-0 lg:border-b lg:border-[#d6c6b8]/15 text-center lg:text-left group cursor-pointer">
+                <span class="font-tight font-black text-xl sm:text-2xl lg:text-3xl text-white group-hover:text-[#e7d8c9] transition">2x</span>
+                <span class="font-sans font-semibold text-[8.5px] sm:text-[9px] uppercase tracking-[0.12em] lg:tracking-[0.15em] text-[#a8a29e] group-hover:text-[#e5e0dc] text-center lg:text-right leading-tight mt-0.5 lg:mt-0 transition">
+                  REGION X<br />CHAMPION
+                </span>
+              </button>
+
+              <button onclick="switchSection('projects', true)" class="w-full flex flex-col lg:flex-row items-center lg:items-center justify-center lg:justify-between p-2 lg:p-0 lg:pb-2 rounded-lg lg:rounded-none bg-[#121010]/70 lg:bg-transparent border border-[#d6c6b8]/10 lg:border-0 lg:border-b lg:border-[#d6c6b8]/15 text-center lg:text-left group cursor-pointer">
+                <span class="font-tight font-black text-xl sm:text-2xl lg:text-3xl text-white group-hover:text-[#e7d8c9] transition">6+</span>
+                <span class="font-sans font-semibold text-[8.5px] sm:text-[9px] uppercase tracking-[0.12em] lg:tracking-[0.15em] text-[#a8a29e] group-hover:text-[#e5e0dc] text-center lg:text-right leading-tight mt-0.5 lg:mt-0 transition">
+                  HARDWARE &amp;<br />IOT BUILDS
+                </span>
+              </button>
+
+              <button onclick="switchSection('leadership', true)" class="w-full flex flex-col lg:flex-row items-center lg:items-center justify-center lg:justify-between p-2 lg:p-0 rounded-lg lg:rounded-none bg-[#121010]/70 lg:bg-transparent border border-[#d6c6b8]/10 lg:border-0 text-center lg:text-left group cursor-pointer">
+                <span class="font-tight font-black text-xl sm:text-2xl lg:text-3xl text-white group-hover:text-[#e7d8c9] transition">71.2K</span>
+                <span class="font-sans font-semibold text-[8.5px] sm:text-[9px] uppercase tracking-[0.12em] lg:tracking-[0.15em] text-[#a8a29e] group-hover:text-[#e5e0dc] text-center lg:text-right leading-tight mt-0.5 lg:mt-0 transition">
+                  DIGITAL VIDEO<br />VIEWS REACHED
+                </span>
+              </button>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ======================================================================= -->
+  <!-- FOCUSED WORKSPACE CONTAINER (SINGLE ACTIVE SECTION AT A TIME)           -->
+  <!-- ======================================================================= -->
+  <main id="workspace-root" class="max-w-7xl mx-auto px-4 sm:px-8 py-8 sm:py-12 space-y-12">
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- PANEL 01: OVERVIEW                                                    -->
+    <!-- --------------------------------------------------------------------- -->
+    <div id="panel-overview" class="section-panel active space-y-12">
+
+      <!-- 1. FEATURED ENGINEERING BUILDS STRIP (3-Card Preview Row) -->
+      <section>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 mb-6">
+          <div>
+            <span class="font-sans font-bold text-[11px] uppercase tracking-[0.2em] text-[#d8c7b8] block">
+              SYSTEMS &amp; PROTOTYPES
+            </span>
+            <h2 class="font-tight font-extrabold text-xl sm:text-2xl uppercase tracking-wider text-white mt-0.5">
+              FEATURED ENGINEERING BUILDS
+            </h2>
+          </div>
+          <button
+            onclick="switchSection('projects', true)"
+            class="self-start sm:self-auto px-[18px] py-[9px] rounded-full bg-[#3b0d11]/70 hover:bg-[#991b1b] border border-[#d8c7b8]/45 hover:border-[#e7d8c9] text-white font-sans font-bold text-xs uppercase tracking-[0.14em] shadow-[0_0_24px_-4px_rgba(153,27,27,0.45)] inline-flex items-center gap-2 transition-all duration-200 cursor-pointer"
+          >
+            <span>VIEW ALL PROJECTS (6)</span>
+            <i class="fa-solid fa-arrow-right text-[11px] text-[#e7d8c9]"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Preview 01: SmartTrack -->
+          <div onclick="switchSection('projects', true)" class="group cursor-pointer space-y-3">
+            <div class="aspect-video w-full rounded-xl overflow-hidden editorial-card relative">
+              <img
+                src="smarttrack_enclosure.jpg"
+                alt="SmartTrack IoT Vehicle Security Prototype"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090808] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#991b1b]/95 border border-[#d8c7b8]/30 text-white font-sans font-bold text-[10px] uppercase tracking-wider">
+                IoT &amp; Embedded
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <div class="flex items-baseline gap-3 min-w-0">
+                <span class="font-tight font-black text-xl text-[#d8c7b8]">01</span>
+                <div class="min-w-0">
+                  <h3 class="font-sans font-bold text-sm text-white uppercase truncate group-hover:text-[#e7d8c9] transition">
+                    SMARTTRACK VEHICLE SECURITY
+                  </h3>
+                  <p class="font-sans text-[11px] text-[#a8a29e] uppercase tracking-wider truncate">
+                    ARDUINO &middot; KOTLIN &middot; GPS/GSM
+                  </p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-right text-xs text-[#a8a29e] group-hover:text-[#e7d8c9] group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+
+          <!-- Preview 02: 4-Bit Binary Counter & 7-Segment Display -->
+          <div onclick="switchSection('projects', true)" class="group cursor-pointer space-y-3">
+            <div class="aspect-video w-full rounded-xl overflow-hidden editorial-card relative">
+              <video
+                src="binary_counter_7seg.mp4#t=0.5"
+                muted
+                playsinline
+                preload="metadata"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"
+              ></video>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090808] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#991b1b]/95 border border-[#d8c7b8]/30 text-white font-sans font-bold text-[10px] uppercase tracking-wider">
+                FPGA / Verilog
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <div class="flex items-baseline gap-3 min-w-0">
+                <span class="font-tight font-black text-xl text-[#d8c7b8]">02</span>
+                <div class="min-w-0">
+                  <h3 class="font-sans font-bold text-sm text-white uppercase truncate group-hover:text-[#e7d8c9] transition">
+                    4-BIT BINARY COUNTER (0–F)
+                  </h3>
+                  <p class="font-sans text-[11px] text-[#a8a29e] uppercase tracking-wider truncate">
+                    VERILOG QUARTUS &middot; ARDUINO
+                  </p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-right text-xs text-[#a8a29e] group-hover:text-[#e7d8c9] group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+
+          <!-- Preview 03: NFC/RFID Automated Gate -->
+          <div onclick="switchSection('projects', true)" class="group cursor-pointer space-y-3">
+            <div class="aspect-video w-full rounded-xl overflow-hidden editorial-card relative">
+              <video
+                src="nfc_reader_gate_prototype.mp4#t=0.5"
+                muted
+                playsinline
+                preload="metadata"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 pointer-events-none"
+              ></video>
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090808] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#991b1b]/95 border border-[#d8c7b8]/30 text-white font-sans font-bold text-[10px] uppercase tracking-wider">
+                Access Control
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <div class="flex items-baseline gap-3 min-w-0">
+                <span class="font-tight font-black text-xl text-[#d8c7b8]">03</span>
+                <div class="min-w-0">
+                  <h3 class="font-sans font-bold text-sm text-white uppercase truncate group-hover:text-[#e7d8c9] transition">
+                    NFC/RFID AUTOMATED GATE
+                  </h3>
+                  <p class="font-sans text-[11px] text-[#a8a29e] uppercase tracking-wider truncate">
+                    ARDUINO UNO &middot; PYTHON TKINTER GUI
+                  </p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-right text-xs text-[#a8a29e] group-hover:text-[#e7d8c9] group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. FEATURED HONORS & AWARDS STRIP (3-Card Preview Row) -->
+      <section>
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 pb-4 mb-6">
+          <div>
+            <span class="font-sans font-bold text-[11px] uppercase tracking-[0.2em] text-[#d8c7b8] block">
+              CHAMPIONSHIPS &amp; DISTINCTIONS
+            </span>
+            <h2 class="font-tight font-extrabold text-xl sm:text-2xl uppercase tracking-wider text-white mt-0.5">
+              HONORS &amp; AWARDS
+            </h2>
+          </div>
+          <button
+            onclick="switchSection('awards', true)"
+            class="self-start sm:self-auto px-[18px] py-[9px] rounded-full bg-[#3b0d11]/70 hover:bg-[#991b1b] border border-[#d8c7b8]/45 hover:border-[#e7d8c9] text-white font-sans font-bold text-xs uppercase tracking-[0.14em] shadow-[0_0_24px_-4px_rgba(153,27,27,0.45)] inline-flex items-center gap-2 transition-all duration-200 cursor-pointer"
+          >
+            <span>VIEW ALL HONORS (7)</span>
+            <i class="fa-solid fa-arrow-right text-[11px] text-[#e7d8c9]"></i>
+          </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <!-- Honor 01: Hack4Gov 5 Region X Champion -->
+          <div onclick="switchSection('awards', true)" class="group cursor-pointer space-y-3">
+            <div class="aspect-video w-full rounded-xl overflow-hidden editorial-card relative">
+              <img
+                src="Hack4Gov5_Team_Champion.jpg"
+                alt="Champion – Hack4Gov 5 Region X (Team CYB3RUS)"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090808] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#991b1b]/95 border border-[#d8c7b8]/30 text-white font-sans font-bold text-[10px] uppercase tracking-wider">
+                Champion
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <div class="flex items-baseline gap-3 min-w-0">
+                <span class="font-tight font-black text-xl text-[#d8c7b8]">01</span>
+                <div class="min-w-0">
+                  <h3 class="font-sans font-bold text-sm text-white uppercase truncate group-hover:text-[#e7d8c9] transition">
+                    CHAMPION – HACK4GOV 5 REGION X
+                  </h3>
+                  <p class="font-sans text-[11px] text-[#a8a29e] uppercase tracking-wider truncate">
+                    DICT REGION X &middot; TEAM CYB3RUS
+                  </p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-right text-xs text-[#a8a29e] group-hover:text-[#e7d8c9] group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+
+          <!-- Honor 02: ICpEP.SE CpElympics Region X Champion -->
+          <div onclick="switchSection('awards', true)" class="group cursor-pointer space-y-3">
+            <div class="aspect-video w-full rounded-xl overflow-hidden editorial-card relative">
+              <img
+                src="Robothon_2026_Champion.jpg"
+                alt="Champion – ICpEP.SE CpElympics Region X (Robothon / Pitching)"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090808] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#991b1b]/95 border border-[#d8c7b8]/30 text-white font-sans font-bold text-[10px] uppercase tracking-wider">
+                Champion
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <div class="flex items-baseline gap-3 min-w-0">
+                <span class="font-tight font-black text-xl text-[#d8c7b8]">02</span>
+                <div class="min-w-0">
+                  <h3 class="font-sans font-bold text-sm text-white uppercase truncate group-hover:text-[#e7d8c9] transition">
+                    CHAMPION – ICPEP.SE CPELYMPICS REGION X
+                  </h3>
+                  <p class="font-sans text-[11px] text-[#a8a29e] uppercase tracking-wider truncate">
+                    ROBOTHON / PITCHING &middot; 2026
+                  </p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-right text-xs text-[#a8a29e] group-hover:text-[#e7d8c9] group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+
+          <!-- Honor 03: COE-SC Leadership Excellence & Beacon of Communication -->
+          <div onclick="switchSection('awards', true)" class="group cursor-pointer space-y-3">
+            <div class="aspect-video w-full rounded-xl overflow-hidden editorial-card relative">
+              <img
+                src="COESC_Awards_Certificates_Medal.jpg"
+                alt="COE-SC Leadership Excellence and Beacon of Communication Awardee"
+                onerror="this.style.display='none'"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+              />
+              <div class="absolute inset-0 bg-gradient-to-t from-[#090808] via-transparent to-transparent opacity-80"></div>
+              <span class="absolute top-3 left-3 px-2.5 py-1 rounded bg-[#991b1b]/95 border border-[#d8c7b8]/30 text-white font-sans font-bold text-[10px] uppercase tracking-wider">
+                Leadership Awardee
+              </span>
+            </div>
+            <div class="flex items-center justify-between gap-3 pt-1">
+              <div class="flex items-baseline gap-3 min-w-0">
+                <span class="font-tight font-black text-xl text-[#d8c7b8]">03</span>
+                <div class="min-w-0">
+                  <h3 class="font-sans font-bold text-sm text-white uppercase truncate group-hover:text-[#e7d8c9] transition">
+                    COE-SC LEADERSHIP EXCELLENCE
+                  </h3>
+                  <p class="font-sans text-[11px] text-[#a8a29e] uppercase tracking-wider truncate">
+                    GAWAD PARANGAL &middot; MSU-IIT
+                  </p>
+                </div>
+              </div>
+              <i class="fa-solid fa-arrow-right text-xs text-[#a8a29e] group-hover:text-[#e7d8c9] group-hover:translate-x-1 transition"></i>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. THREE-COLUMN GRID: EDUCATION & SKILLS | ENGINEERING WORKFLOW | CRIMSON GRADIENT STATEMENT -->
+      <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        
+        <!-- Column 1: Education & Interactive Skills Matrix (4 Cols) -->
+        <div class="lg:col-span-4 editorial-card rounded-2xl p-6 sm:p-7 flex flex-col justify-between space-y-6">
+          <div>
+            <h2 class="font-tight font-extrabold text-lg uppercase tracking-wider text-white pb-3 border-b border-[#d6c6b8]/15">
+              EDUCATION &amp; SKILLS
+            </h2>
+
+            <div class="mt-4">
+              <span class="font-sans font-bold text-[10px] uppercase tracking-[0.18em] text-[#d8c7b8] block">
+                EDUCATION
+              </span>
+              <div class="flex items-start justify-between gap-2 mt-1.5">
+                <div>
+                  <h3 class="font-sans font-bold text-sm text-white leading-snug">
+                    B.S. in Computer Engineering
+                  </h3>
+                  <p class="font-sans text-xs text-[#a8a29e] mt-0.5">
+                    Mindanao State University - Iligan Institute of Technology
+                  </p>
+                </div>
+                <span class="font-sans font-bold text-[11px] text-[#d8c7b8] shrink-0">
+                  2023 - Present
+                </span>
+              </div>
+            </div>
+
+            <div class="mt-6">
+              <div class="flex items-center justify-between mb-2.5">
+                <span class="font-sans font-bold text-[10px] uppercase tracking-[0.18em] text-[#d8c7b8]">
+                  CORE SKILLS (CLICK TO INSPECT)
+                </span>
+              </div>
+              <div id="skills-chip-grid" class="flex flex-wrap gap-2"></div>
+            </div>
+          </div>
+
+          <div id="skill-active-readout" class="p-3.5 rounded-xl bg-[#090808]/80 border border-[#d6c6b8]/20">
+            <!-- Populated by JS -->
+          </div>
+        </div>
+
+        <!-- Column 2: 01-05 Engineering Workflow (4 Cols) -->
+        <div class="lg:col-span-4 editorial-card rounded-2xl p-6 sm:p-7">
+          <h2 class="font-tight font-extrabold text-lg uppercase tracking-wider text-white pb-3 border-b border-[#d6c6b8]/15">
+            ENGINEERING WORKFLOW
+          </h2>
+
+          <div class="mt-5 space-y-4">
+            <div class="flex items-start gap-3.5">
+              <span class="font-sans font-bold text-xs text-[#d8c7b8] w-5 pt-2">01</span>
+              <div class="w-9 h-9 rounded-full border border-[#d8c7b8]/35 bg-[#3b0d11]/55 text-[#e7d8c9] flex items-center justify-center text-xs shrink-0">
+                <i class="fa-solid fa-magnifying-glass"></i>
+              </div>
+              <div>
+                <h3 class="font-sans font-bold text-xs uppercase tracking-wider text-white">REQUIREMENTS &amp; SPECS</h3>
+                <p class="font-sans text-xs text-[#a8a29e] mt-0.5 leading-relaxed">
+                  Defining hardware constraints, sensor tolerances, and user objectives.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <span class="font-sans font-bold text-xs text-[#d8c7b8] w-5 pt-2">02</span>
+              <div class="w-9 h-9 rounded-full border border-[#d8c7b8]/35 bg-[#3b0d11]/55 text-[#e7d8c9] flex items-center justify-center text-xs shrink-0">
+                <i class="fa-solid fa-diagram-project"></i>
+              </div>
+              <div>
+                <h3 class="font-sans font-bold text-xs uppercase tracking-wider text-white">SCHEMATIC &amp; UI/UX</h3>
+                <p class="font-sans text-xs text-[#a8a29e] mt-0.5 leading-relaxed">
+                  Circuit architecture, PCB etching layouts, and intuitive interface flows.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <span class="font-sans font-bold text-xs text-[#d8c7b8] w-5 pt-2">03</span>
+              <div class="w-9 h-9 rounded-full border border-[#d8c7b8]/35 bg-[#3b0d11]/55 text-[#e7d8c9] flex items-center justify-center text-xs shrink-0">
+                <i class="fa-solid fa-code"></i>
+              </div>
+              <div>
+                <h3 class="font-sans font-bold text-xs uppercase tracking-wider text-white">FIRMWARE &amp; SOFTWARE</h3>
+                <p class="font-sans text-xs text-[#a8a29e] mt-0.5 leading-relaxed">
+                  Writing deterministic C++, Verilog, Kotlin, Java, and Python bridges.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <span class="font-sans font-bold text-xs text-[#d8c7b8] w-5 pt-2">04</span>
+              <div class="w-9 h-9 rounded-full border border-[#d8c7b8]/35 bg-[#3b0d11]/55 text-[#e7d8c9] flex items-center justify-center text-xs shrink-0">
+                <i class="fa-solid fa-microchip"></i>
+              </div>
+              <div>
+                <h3 class="font-sans font-bold text-xs uppercase tracking-wider text-white">PROTOTYPE &amp; BENCH TEST</h3>
+                <p class="font-sans text-xs text-[#a8a29e] mt-0.5 leading-relaxed">
+                  Field telemetry validation, statistical ANOVA verification, and calibration.
+                </p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-3.5">
+              <span class="font-sans font-bold text-xs text-[#d8c7b8] w-5 pt-2">05</span>
+              <div class="w-9 h-9 rounded-full border border-[#d8c7b8]/35 bg-[#3b0d11]/55 text-[#e7d8c9] flex items-center justify-center text-xs shrink-0">
+                <i class="fa-solid fa-rocket"></i>
+              </div>
+              <div>
+                <h3 class="font-sans font-bold text-xs uppercase tracking-wider text-white">DEPLOY &amp; COMMUNICATE</h3>
+                <p class="font-sans text-xs text-[#a8a29e] mt-0.5 leading-relaxed">
+                  Delivering reliable systems backed by clear technical storytelling.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Column 3: Deep Burgundy to Obsidian Gradient Callout Panel (4 Cols) -->
+        <div class="lg:col-span-4 crimson-gradient-panel rounded-2xl p-7 sm:p-8 flex flex-col justify-between relative overflow-hidden">
+          <div class="space-y-4 relative z-10">
+            <span class="font-tight font-black text-4xl text-[#e7d8c9]/80 leading-none block">&ldquo;</span>
+            <p class="font-sans font-medium text-base sm:text-lg text-white leading-relaxed">
+              Great engineering isn’t just circuit logic—it’s building reliable systems that people can intuitively trust and use.
+            </p>
+            <p class="font-sans italic font-light text-2xl text-[#e7d8c9] pt-1">
+              Jumier Rey
+            </p>
+          </div>
+
+          <div class="pt-8 mt-6 border-t border-[#d8c7b8]/20 flex items-center justify-between relative z-10">
+            <span class="font-sans font-bold text-[10px] uppercase tracking-[0.18em] text-[#e7d8c9] leading-relaxed">
+              LET’S CREATE<br />SOMETHING IMPACTFUL<br />TOGETHER.
+            </span>
+            <span class="text-[#d8c7b8] text-lg">&#10022;</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. QUICK NAVIGATION GATEWAY STRIP -->
+      <section class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <button onclick="switchSection('projects', true)" class="editorial-card rounded-xl p-5 text-left cursor-pointer group">
+          <span class="font-sans font-bold text-[10px] uppercase tracking-widest text-[#d8c7b8]">01 / BUILDS</span>
+          <h3 class="font-tight font-extrabold text-base text-white mt-1 group-hover:text-[#e7d8c9] transition">All 6 Projects &rarr;</h3>
+        </button>
+        <button onclick="switchSection('leadership', true)" class="editorial-card rounded-xl p-5 text-left cursor-pointer group">
+          <span class="font-sans font-bold text-[10px] uppercase tracking-widest text-[#d8c7b8]">02 / EXPERIENCE</span>
+          <h3 class="font-tight font-extrabold text-base text-white mt-1 group-hover:text-[#e7d8c9] transition">5 Leadership Roles &rarr;</h3>
+        </button>
+        <button onclick="switchSection('awards', true)" class="editorial-card rounded-xl p-5 text-left cursor-pointer group">
+          <span class="font-sans font-bold text-[10px] uppercase tracking-widest text-[#d8c7b8]">03 / RECOGNITION</span>
+          <h3 class="font-tight font-extrabold text-base text-white mt-1 group-hover:text-[#e7d8c9] transition">7 Honors &amp; Awards &rarr;</h3>
+        </button>
+        <button onclick="switchSection('certificates', true)" class="editorial-card rounded-xl p-5 text-left cursor-pointer group">
+          <span class="font-sans font-bold text-[10px] uppercase tracking-widest text-[#d8c7b8]">04 / CREDENTIALS</span>
+          <h3 class="font-tight font-extrabold text-base text-white mt-1 group-hover:text-[#e7d8c9] transition">4 Certificates &rarr;</h3>
+        </button>
+      </section>
+
+    </div>
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- PANEL 02: PROJECTS (ALL 6 BUILDS WITH REPOSITORY .MP4 & .JPG GALLERY) -->
+    <!-- --------------------------------------------------------------------- -->
+    <div id="panel-projects" class="section-panel space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5">
+        <div>
+          <span class="font-sans font-bold text-xs uppercase tracking-[0.18em] text-[#d8c7b8]">
+            HARDWARE &amp; SOFTWARE ENGINEERING
+          </span>
+          <h2 class="font-tight font-black text-2xl sm:text-4xl uppercase text-white mt-1">
+            PROJECTS &amp; PROTOTYPES
+          </h2>
+          <p class="font-sans text-xs sm:text-sm text-[#e5e0dc]/85 mt-1">
+            Click any video or image tile to inspect in the full-screen Lightbox Viewer.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterProjects('all')" data-pf="all" class="pf-btn px-3.5 py-2 rounded-lg bg-[#991b1b] border border-[#d8c7b8]/30 text-white font-sans text-xs font-bold cursor-pointer">
+            All (6)
+          </button>
+          <button onclick="filterProjects('iot')" data-pf="iot" class="pf-btn px-3.5 py-2 rounded-lg elevated-pill text-[#e5e0dc] font-sans text-xs font-bold cursor-pointer">
+            IoT &amp; Embedded
+          </button>
+          <button onclick="filterProjects('logic')" data-pf="logic" class="pf-btn px-3.5 py-2 rounded-lg elevated-pill text-[#e5e0dc] font-sans text-xs font-bold cursor-pointer">
+            Digital Logic &amp; Power
+          </button>
+        </div>
+      </div>
+
+      <div id="projects-container" class="space-y-6"></div>
+    </div>
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- PANEL 03: LEADERSHIP & WORK EXPERIENCE (ALL 5 ORGANIZATIONS)          -->
+    <!-- --------------------------------------------------------------------- -->
+    <div id="panel-leadership" class="section-panel space-y-6">
+      <div class="pb-5">
+        <span class="font-sans font-bold text-xs uppercase tracking-[0.18em] text-[#d8c7b8]">
+          GOVERNANCE, SPEAKING &amp; OPERATIONS
+        </span>
+        <h2 class="font-tight font-black text-2xl sm:text-4xl uppercase text-white mt-1">
+          LEADERSHIP &amp; WORK EXPERIENCE
+        </h2>
+        <p class="font-sans text-xs sm:text-sm text-[#e5e0dc]/85 mt-1">
+          Technical leadership, UI/UX speaking, and multimedia direction across university, NASA, quantum, and developer organizations.
+        </p>
+      </div>
+
+      <div id="leadership-container" class="relative pl-6 border-l-2 border-[#d8c7b8]/35 space-y-6"></div>
+    </div>
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- PANEL 04: HONORS & AWARDS (ALL 7 AWARDS + PHOTO GALLERIES)            -->
+    <!-- --------------------------------------------------------------------- -->
+    <div id="panel-awards" class="section-panel space-y-6">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-5">
+        <div>
+          <span class="font-sans font-bold text-xs uppercase tracking-[0.18em] text-[#d8c7b8]">
+            CHAMPIONSHIPS &amp; DISTINCTIONS
+          </span>
+          <h2 class="font-tight font-black text-2xl sm:text-4xl uppercase text-white mt-1">
+            HONORS &amp; AWARDS
+          </h2>
+          <p class="font-sans text-xs sm:text-sm text-[#e5e0dc]/85 mt-1">
+            Regional engineering championships, cybersecurity wins, and institutional leadership honors.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-2">
+          <button onclick="filterAwards('all')" data-af="all" class="af-btn px-3.5 py-2 rounded-lg bg-[#991b1b] border border-[#d8c7b8]/30 text-white font-sans text-xs font-bold cursor-pointer">
+            All (7)
+          </button>
+          <button onclick="filterAwards('champion')" data-af="champion" class="af-btn px-3.5 py-2 rounded-lg elevated-pill text-[#e5e0dc] font-sans text-xs font-bold cursor-pointer">
+            Champions (2)
+          </button>
+          <button onclick="filterAwards('other')" data-af="other" class="af-btn px-3.5 py-2 rounded-lg elevated-pill text-[#e5e0dc] font-sans text-xs font-bold cursor-pointer">
+            Runner-Up &amp; Special (5)
+          </button>
+        </div>
+      </div>
+
+      <div id="awards-container" class="space-y-6"></div>
+    </div>
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- PANEL 05: CERTIFICATES (ALL 4 VERIFIED CERTIFICATES)                  -->
+    <!-- --------------------------------------------------------------------- -->
+    <div id="panel-certificates" class="section-panel space-y-6">
+      <div class="pb-5">
+        <span class="font-sans font-bold text-xs uppercase tracking-[0.18em] text-[#d8c7b8]">
+          VERIFIED CREDENTIALS
+        </span>
+        <h2 class="font-tight font-black text-2xl sm:text-4xl uppercase text-white mt-1">
+          CERTIFICATES &amp; SPEAKING CREDENTIALS
+        </h2>
+        <p class="font-sans text-xs sm:text-sm text-[#e5e0dc]/85 mt-1">
+          Click any certificate card to inspect the full document in high resolution.
+        </p>
+      </div>
+
+      <div id="certificates-container" class="grid grid-cols-1 md:grid-cols-2 gap-6"></div>
+    </div>
+
+    <!-- --------------------------------------------------------------------- -->
+    <!-- PANEL 06: REFERENCES (7 UNIFORM CARDS + STANDALONE INQUIRY CARD)      -->
+    <!-- --------------------------------------------------------------------- -->
+    <div id="panel-references" class="section-panel space-y-8">
+      <div class="pb-2">
+        <span class="font-sans font-bold text-xs uppercase tracking-[0.18em] text-[#d8c7b8]">
+          ENDORSEMENTS
+        </span>
+        <h2 class="font-tight font-black text-2xl sm:text-4xl uppercase text-white mt-1">
+          CHARACTER REFERENCES
+        </h2>
+        <p class="font-sans text-xs sm:text-sm text-[#e5e0dc]/85 mt-1">
+          Academic instructors, hackathon coaches, and organizational governors endorsing Jumier’s technical and leadership work.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div class="editorial-card rounded-2xl p-5 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-[#3b0d11]/70 border border-[#d8c7b8]/35 text-[#e7d8c9] font-tight font-black text-xs flex items-center justify-center shrink-0">BC</div>
+          <div>
+            <h3 class="font-tight font-bold text-base text-white">Bobby Corpus</h3>
+            <p class="font-sans text-xs text-[#a8a29e] mt-1 leading-relaxed">President, OneQuantum Philippines</p>
+          </div>
+        </div>
+
+        <div class="editorial-card rounded-2xl p-5 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-[#3b0d11]/70 border border-[#d8c7b8]/35 text-[#e7d8c9] font-tight font-black text-xs flex items-center justify-center shrink-0">HH</div>
+          <div>
+            <h3 class="font-tight font-bold text-base text-white">Hannah Hontiveros</h3>
+            <p class="font-sans text-xs text-[#a8a29e] mt-1 leading-relaxed">Campus DEVCON Iligan 2025 Director</p>
+          </div>
+        </div>
+
+        <div class="editorial-card rounded-2xl p-5 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-[#3b0d11]/70 border border-[#d8c7b8]/35 text-[#e7d8c9] font-tight font-black text-xs flex items-center justify-center shrink-0">AA</div>
+          <div>
+            <h3 class="font-tight font-bold text-base text-white">Aj Amahan</h3>
+            <p class="font-sans text-xs text-[#a8a29e] mt-1 leading-relaxed">College of Engineering - Executive Council 2024-2025 Governor</p>
+          </div>
+        </div>
+
+        <div class="editorial-card rounded-2xl p-5 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-[#3b0d11]/70 border border-[#d8c7b8]/35 text-[#e7d8c9] font-tight font-black text-xs flex items-center justify-center shrink-0">AP</div>
+          <div>
+            <h3 class="font-tight font-bold text-base text-white">Abdul Azis Vedra Pandi</h3>
+            <p class="font-sans text-xs text-[#a8a29e] mt-1 leading-relaxed">College of Engineering - Executive Council 2024-2025 Governor</p>
+          </div>
+        </div>
+
+        <div class="editorial-card rounded-2xl p-5 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-[#3b0d11]/70 border border-[#d8c7b8]/35 text-[#e7d8c9] font-tight font-black text-xs flex items-center justify-center shrink-0">AP</div>
+          <div>
+            <h3 class="font-tight font-bold text-base text-white">Abdul Azis Vedra Pandi</h3>
+            <p class="font-sans text-xs text-[#a8a29e] mt-1 leading-relaxed">College of Engineering - Student Council 2024-2025 Governor</p>
+          </div>
+        </div>
+
+        <div class="editorial-card rounded-2xl p-5 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-[#3b0d11]/70 border border-[#d8c7b8]/35 text-[#e7d8c9] font-tight font-black text-xs flex items-center justify-center shrink-0">HL</div>
+          <div>
+            <h3 class="font-tight font-bold text-base text-white">Haron Hakeen D. Lua</h3>
+            <p class="font-sans text-xs text-[#a8a29e] mt-1 leading-relaxed">Hack4Gov Team Coach</p>
+          </div>
+        </div>
+
+        <div class="editorial-card rounded-2xl p-5 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-[#3b0d11]/70 border border-[#d8c7b8]/35 text-[#e7d8c9] font-tight font-black text-xs flex items-center justify-center shrink-0">CB</div>
+          <div>
+            <h3 class="font-tight font-bold text-base text-white">Constantino A. Brasileño Jr.</h3>
+            <p class="font-sans text-xs text-[#a8a29e] mt-1 leading-relaxed">TBI Coordinator</p>
+          </div>
+        </div>
+
+        <div class="editorial-card rounded-2xl p-5 flex items-start gap-3.5">
+          <div class="w-10 h-10 rounded-xl bg-[#3b0d11]/70 border border-[#d8c7b8]/35 text-[#e7d8c9] font-tight font-black text-xs flex items-center justify-center shrink-0">EA</div>
+          <div>
+            <h3 class="font-tight font-bold text-base text-white">Earl Ryan M. Aleluya</h3>
+            <p class="font-sans text-xs text-[#a8a29e] mt-1 leading-relaxed">Object Oriented Programming Instructor</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Completely Separate Standalone Direct Inquiries & Internship Outreach Card -->
+      <div class="editorial-card rounded-2xl p-6 sm:p-8 border-l-4 border-l-[#991b1b]">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div class="space-y-2 max-w-2xl">
+            <span class="font-sans font-bold text-xs uppercase tracking-[0.18em] text-[#d8c7b8]">
+              DIRECT INQUIRIES &amp; INTERNSHIP OUTREACH
+            </span>
+            <h3 class="font-tight font-extrabold text-xl sm:text-2xl text-white">
+              Connect with Jumier Rey U. Cabañero
+            </h3>
+            <p class="font-sans text-xs sm:text-sm text-[#e5e0dc]/85 leading-relaxed">
+              Available for Computer Engineering internships, embedded systems &amp; software development roles, and UI/UX or multimedia collaborations.
+            </p>
+          </div>
+
+          <button
+            onclick="openMessageModal()"
+            class="px-6 py-3.5 rounded-xl bg-[#991b1b] hover:bg-[#b91c1c] border border-[#d8c7b8]/30 text-white font-sans font-bold text-xs uppercase tracking-wider shadow-lg shadow-red-950/50 transition inline-flex items-center justify-center gap-2.5 shrink-0 cursor-pointer"
+          >
+            <i class="fa-solid fa-paper-plane text-[11px] text-[#e7d8c9]"></i>
+            <span>Send Direct Message</span>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- ===================================================================== -->
+    <!-- EDITORIAL "LET'S WORK TOGETHER" FOOTER SECTION                        -->
+    <!-- ===================================================================== -->
+    <section class="pt-4">
+      <div class="editorial-card rounded-3xl p-7 sm:p-10 grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+        
+        <!-- Left Callout (5 Cols) -->
+        <div class="lg:col-span-5 space-y-3">
+          <div class="flex items-center gap-2.5">
+            <h2 class="font-tight font-black text-3xl sm:text-4xl uppercase text-white leading-[0.95]">
+              LET’S WORK<br />TOGETHER
+            </h2>
+            <span class="text-[#d8c7b8] text-xl self-start mt-1">&#10022;</span>
+          </div>
+          <p class="font-sans text-xs sm:text-sm text-[#e5e0dc]/85 leading-relaxed max-w-sm">
+            I’m currently open for Computer Engineering internships, entry-level roles, and collaborative hardware or software builds.
+          </p>
+          <div class="pt-2">
+            <button
+              onclick="openMessageModal()"
+              class="inline-flex items-center gap-3 text-xs font-bold uppercase tracking-[0.16em] text-[#e7d8c9] hover:text-white transition cursor-pointer group"
+            >
+              <span class="w-8 h-8 rounded-full border border-[#d8c7b8]/45 bg-[#3b0d11]/70 group-hover:bg-[#991b1b] flex items-center justify-center text-white transition">
+                <i class="fa-solid fa-arrow-right text-[11px]"></i>
+              </span>
+              <span>SEND DIRECT MESSAGE</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Middle Contact Icon Rows (7 Cols) -->
+        <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+          <button
+            onclick="copyText('jumerrey.cabanero@g.msuiit.edu.ph', 'MSU-IIT Email')"
+            class="elevated-pill rounded-xl p-3.5 flex items-center gap-3.5 text-left cursor-pointer group"
+          >
+            <span class="w-9 h-9 rounded-full border border-[#d8c7b8]/35 bg-[#3b0d11]/60 text-[#e7d8c9] group-hover:bg-[#991b1b] group-hover:text-white flex items-center justify-center text-xs shrink-0 transition">
+              <i class="fa-solid fa-graduation-cap"></i>
+            </span>
+            <div class="min-w-0">
+              <span class="font-sans text-[10px] uppercase tracking-wider text-[#d8c7b8] font-bold block">MSU-IIT Email (Click to Copy)</span>
+              <span class="font-sans text-xs text-white font-medium truncate block">jumerrey.cabanero@g.msuiit.edu.ph</span>
+            </div>
+          </button>
+
+          <button
+            onclick="copyText('jumierreycabanero@gmail.com', 'Personal Gmail')"
+            class="elevated-pill rounded-xl p-3.5 flex items-center gap-3.5 text-left cursor-pointer group"
+          >
+            <span class="w-9 h-9 rounded-full border border-[#d8c7b8]/35 bg-[#3b0d11]/60 text-[#e7d8c9] group-hover:bg-[#991b1b] group-hover:text-white flex items-center justify-center text-xs shrink-0 transition">
+              <i class="fa-solid fa-envelope"></i>
+            </span>
+            <div class="min-w-0">
+              <span class="font-sans text-[10px] uppercase tracking-wider text-[#d8c7b8] font-bold block">Personal Gmail (Click to Copy)</span>
+              <span class="font-sans text-xs text-white font-medium truncate block">jumierreycabanero@gmail.com</span>
+            </div>
+          </button>
+
+          <button
+            onclick="copyText('+63 905 098 8697', 'Phone Number')"
+            class="elevated-pill rounded-xl p-3.5 flex items-center gap-3.5 text-left cursor-pointer group"
+          >
+            <span class="w-9 h-9 rounded-full border border-[#d8c7b8]/35 bg-[#3b0d11]/60 text-[#e7d8c9] group-hover:bg-[#991b1b] group-hover:text-white flex items-center justify-center text-xs shrink-0 transition">
+              <i class="fa-solid fa-phone"></i>
+            </span>
+            <div class="min-w-0">
+              <span class="font-sans text-[10px] uppercase tracking-wider text-[#d8c7b8] font-bold block">Mobile / Viber (Click to Copy)</span>
+              <span class="font-sans text-xs text-white font-medium truncate block">+63 905 098 8697</span>
+            </div>
+          </button>
+
+          <div class="elevated-pill rounded-xl p-3.5 flex items-center gap-3.5">
+            <span class="w-9 h-9 rounded-full border border-[#d8c7b8]/35 bg-[#3b0d11]/60 text-[#e7d8c9] flex items-center justify-center text-xs shrink-0">
+              <i class="fa-solid fa-location-dot"></i>
+            </span>
+            <div class="min-w-0">
+              <span class="font-sans text-[10px] uppercase tracking-wider text-[#d8c7b8] font-bold block">Location</span>
+              <span class="font-sans text-xs text-white font-medium truncate block">Brgy. Pala-o, Iligan City, Philippines</span>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ======================================================================= -->
+  <!-- SEAMLESS FOOTER                                                         -->
+  <!-- ======================================================================= -->
+  <footer class="py-8 px-4 sm:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 font-sans text-xs text-[#a8a29e]">
+      <span>&copy; 2026 Jumier Rey U. Cabañero &middot; BS Computer Engineering (MSU-IIT)</span>
+      <span>Iligan City, Philippines</span>
+    </div>
+  </footer>
+
+  <!-- ======================================================================= -->
+  <!-- FULL-SCREEN MEDIA LIGHTBOX INSPECTOR                                    -->
+  <!-- ======================================================================= -->
+  <div id="media-lightbox" class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-8 bg-[#090808]/95 backdrop-blur-md">
+    <div class="max-w-5xl w-full editorial-card rounded-2xl overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+      
+      <div class="px-5 py-3.5 border-b border-[#d6c6b8]/15 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span id="lightbox-badge" class="px-2.5 py-0.5 rounded bg-[#991b1b] text-white font-sans text-[10px] font-bold uppercase shrink-0">MEDIA</span>
+          <h3 id="lightbox-title" class="font-tight font-bold text-sm text-white truncate">Media Preview</h3>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button onclick="stepLightbox(-1)" class="w-8 h-8 rounded-lg elevated-pill text-[#e5e0dc] hover:text-white flex items-center justify-center transition cursor-pointer" title="Previous (Left Arrow)">
+            <i class="fa-solid fa-chevron-left text-xs"></i>
+          </button>
+          <button onclick="stepLightbox(1)" class="w-8 h-8 rounded-lg elevated-pill text-[#e5e0dc] hover:text-white flex items-center justify-center transition cursor-pointer" title="Next (Right Arrow)">
+            <i class="fa-solid fa-chevron-right text-xs"></i>
+          </button>
+          <button onclick="closeLightbox()" class="w-8 h-8 rounded-lg elevated-pill hover:bg-[#991b1b] text-[#e5e0dc] hover:text-white flex items-center justify-center transition cursor-pointer" title="Close (Esc)">
+            <i class="fa-solid fa-xmark text-xs"></i>
+          </button>
+        </div>
+      </div>
+
+      <div id="lightbox-stage" class="flex-1 bg-black flex items-center justify-center p-4 sm:p-6 overflow-hidden min-h-[300px] sm:min-h-[460px]"></div>
+
+      <div class="px-5 py-2.5 border-t border-[#d6c6b8]/15 bg-[#090808] text-[#a8a29e] flex items-center justify-between gap-3 font-sans text-xs">
+        <span id="lightbox-file" class="text-[#d8c7b8] font-medium truncate">file.jpg</span>
+        <span id="lightbox-counter" class="shrink-0">1 / 1</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- DIRECT MESSAGE MODAL                                                    -->
+  <!-- ======================================================================= -->
+  <div id="message-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-[#090808]/85 backdrop-blur-sm">
+    <div class="editorial-card rounded-2xl max-w-lg w-full p-6 sm:p-8 shadow-2xl relative max-h-[92vh] overflow-y-auto">
+      <button onclick="closeMessageModal()" class="absolute top-5 right-5 w-8 h-8 rounded-lg elevated-pill text-white flex items-center justify-center transition cursor-pointer" aria-label="Close modal">
+        <i class="fa-solid fa-xmark text-xs"></i>
+      </button>
+
+      <span class="font-sans font-bold text-xs uppercase tracking-[0.18em] text-[#d8c7b8]">DIRECT OUTREACH</span>
+      <h3 class="font-tight font-black text-2xl uppercase text-white mt-1">SEND MESSAGE TO JUMIER</h3>
+      <p class="font-sans text-xs text-[#e5e0dc]/85 mt-1">
+        Addressed to <span class="text-[#e7d8c9] font-semibold">jumierreycabanero@gmail.com</span>.
+      </p>
+
+      <form
+        action="https://formsubmit.co/jumierreycabanero@gmail.com"
+        method="POST"
+        onsubmit="prepareFormSubmit()"
+        class="mt-5 space-y-4"
+      >
+        <input type="hidden" name="_subject" id="msg-subject" value="Portfolio Inquiry for Jumier Rey U. Cabañero" />
+        <input type="hidden" name="_next" id="msg-next" value="" />
+        <input type="hidden" name="_template" value="table" />
+        <input type="hidden" name="_captcha" value="false" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="msg-sender" class="block font-sans text-[11px] uppercase tracking-wider text-[#a8a29e] font-semibold mb-1">Your Name / Organization</label>
+            <input id="msg-sender" name="Sender" type="text" required placeholder="e.g., Engineering Lead" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090808] border border-[#d6c6b8]/25 text-sm text-white focus:outline-none focus:border-[#d8c7b8]" />
+          </div>
+          <div>
+            <label for="msg-email" class="block font-sans text-[11px] uppercase tracking-wider text-[#a8a29e] font-semibold mb-1">Your Reply Email</label>
+            <input id="msg-email" name="email" type="email" required placeholder="you@company.com" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090808] border border-[#d6c6b8]/25 text-sm text-white focus:outline-none focus:border-[#d8c7b8]" />
+          </div>
+        </div>
+
+        <div>
+          <label for="msg-topic" class="block font-sans text-[11px] uppercase tracking-wider text-[#a8a29e] font-semibold mb-1">Inquiry Topic</label>
+          <select id="msg-topic" name="Topic" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090808] border border-[#d6c6b8]/25 text-sm text-white focus:outline-none focus:border-[#d8c7b8]">
+            <option value="Computer Engineering Internship">Computer Engineering Internship</option>
+            <option value="Entry-Level Engineering Position">Entry-Level Engineering Position</option>
+            <option value="Embedded Systems / Software Project">Embedded Systems / Software Project</option>
+            <option value="Speaking / UI/UX & Multimedia">Speaking / UI/UX &amp; Multimedia</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="msg-body" class="block font-sans text-[11px] uppercase tracking-wider text-[#a8a29e] font-semibold mb-1">Message</label>
+          <textarea id="msg-body" name="Message" rows="3" required class="w-full px-3.5 py-2.5 rounded-xl bg-[#090808] border border-[#d6c6b8]/25 text-sm text-white focus:outline-none focus:border-[#d8c7b8]">Hi Jumier! We reviewed your Computer Engineering portfolio and projects, and we would love to connect regarding an upcoming opportunity.</textarea>
+        </div>
+
+        <div class="flex flex-col sm:flex-row gap-2.5 pt-1">
+          <button id="msg-submit-btn" type="submit" class="flex-1 py-3 px-4 rounded-xl bg-[#991b1b] hover:bg-[#b91c1c] border border-[#d8c7b8]/30 text-white font-semibold text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-solid fa-paper-plane text-[11px]"></i>
+            <span>Send Message</span>
+          </button>
+          <button type="button" onclick="openMailtoFallback()" class="py-3 px-4 rounded-xl elevated-pill text-[#e7d8c9] hover:text-white font-semibold text-xs uppercase tracking-wider transition inline-flex items-center justify-center gap-2 cursor-pointer">
+            <i class="fa-regular fa-envelope text-[11px]"></i>
+            <span>Open Mail App</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ======================================================================= -->
+  <!-- PURE VANILLA JAVASCRIPT                                                 -->
+  <!-- ======================================================================= -->
+  <script>
+    // 1. COMPOSITE HERO BANNER FALLBACK CHAIN ('Hello I’m.svg')
+    function handleCompositeHeroFallback(img) {
+      const step = parseInt(img.dataset.fallbackStep || '0', 10);
+      const candidates = ['Hello I’m.svg'];
+      if (step < candidates.length) {
+        img.dataset.fallbackStep = String(step + 1);
+        img.src = candidates[step];
+        if (candidates[step].startsWith('my-picture')) {
+          img.classList.remove('object-cover');
+          img.classList.add('object-contain', 'object-bottom');
+        }
+      } else {
+        img.style.display = 'none';
+      }
+    }
+
+    // 2. ROTATING ROLE TYPEWRITER IN HERO
+    const ROLES = [
+      'IoT, Firmware & UI/UX Systems',
+      '2x Region X Hackathon Champion',
+      'NASA Space Apps UI/UX Speaker',
+      'Quantum & Tech Community Leader'
+    ];
+    let roleIdx = 0;
+    let charIdx = ROLES[0].length;
+    let isDeleting = false;
+
+    function runTypewriter() {
+      const target = document.getElementById('role-typewriter');
+      if (!target) return;
+      const current = ROLES[roleIdx];
+
+      if (!isDeleting) {
+        charIdx++;
+        target.textContent = current.slice(0, charIdx);
+        if (charIdx === current.length) {
+          isDeleting = true;
+          setTimeout(runTypewriter, 2000);
+          return;
+        }
+      } else {
+        charIdx--;
+        target.textContent = current.slice(0, charIdx);
+        if (charIdx === 0) {
+          isDeleting = false;
+          roleIdx = (roleIdx + 1) % ROLES.length;
+        }
+      }
+      setTimeout(runTypewriter, isDeleting ? 35 : 65);
+    }
+
+    // 3. INTERACTIVE SKILLS CHIPS & DETAIL READOUT
+    const SKILLS = [
+      {
+        name: 'Embedded Systems',
+        domain: 'HARDWARE & FIRMWARE',
+        detail: 'Microcontroller interfacing (Arduino), GPS/GSM telemetry, RFID/NFC access control, and real-time sensor calibration.'
+      },
+      {
+        name: 'Software Design',
+        domain: 'ARCHITECTURE & APPS',
+        detail: 'Structured object-oriented design, Python serial hardware-to-desktop bridges, and Kotlin mobile telemetry alerting.'
+      },
+      {
+        name: 'Programming (C++, Java, Kotlin, Arduino, HTML, CSS)',
+        domain: 'CORE LANGUAGES',
+        detail: 'Firmware development in C++/Arduino, Android utilities in Kotlin, OOP systems in Java, and responsive web interfaces.'
+      },
+      {
+        name: 'Multimedia Management',
+        domain: 'DIGITAL STRATEGY',
+        detail: 'Directed MSU-IIT COE-SC multimedia operations, driving a +766.2% interaction surge (53.6K interactions & 71.2K views).'
+      },
+      {
+        name: 'Video-Editing & Videography',
+        domain: 'PRODUCTION',
+        detail: 'Produced ambassador reels, live event broadcasts for NASA Space Apps Iligan, and science communication films.'
+      },
+      {
+        name: 'UI/UX & Graphic Design',
+        domain: 'DESIGN SYSTEMS',
+        detail: 'Official workshop speaker on "UX/UI & Design Thinking" and lead designer for event primers and brand systems.'
+      },
+      {
+        name: 'Leadership & Team Collaboration',
+        domain: 'GOVERNANCE',
+        detail: 'Proven committee chairperson, regional hackathon champion teammate, and webinar host across national tech organizations.'
+      }
+    ];
+
+    function renderSkills(selectedIndex = 0) {
+      const chipContainer = document.getElementById('skills-chip-grid');
+      const readout = document.getElementById('skill-active-readout');
+      if (!chipContainer || !readout) return;
+
+      chipContainer.innerHTML = SKILLS.map((s, idx) => `
+        <button
+          onclick="renderSkills(${idx})"
+          class="px-3 py-1.5 rounded-lg text-[11px] font-sans font-semibold transition cursor-pointer ${
+            idx === selectedIndex
+              ? 'bg-[#991b1b] border border-[#d8c7b8]/40 text-white shadow-md shadow-red-950/50'
+              : 'elevated-pill text-[#e5e0dc] hover:text-white'
+          }"
+        >
+          ${s.name}
+        </button>
+      `).join('');
+
+      const active = SKILLS[selectedIndex];
+      readout.innerHTML = `
+        <span class="font-sans font-bold text-[10px] uppercase tracking-[0.16em] text-[#d8c7b8] block">${active.domain}</span>
+        <h3 class="font-tight font-bold text-sm text-white mt-0.5">${active.name}</h3>
+        <p class="font-sans text-xs text-[#e5e0dc]/85 mt-1 leading-relaxed">${active.detail}</p>
+      `;
+    }
+
+    // 4. PROJECTS DATA & RENDERER (ALL REPOSITORY .MP4 & .JPG FILES)
+    const PROJECTS = [
+      {
+        num: '01',
+        category: 'iot',
+        badge: 'IoT & Embedded',
+        title: 'SmartTrack: IoT-Based Vehicle Security and Monitoring Device',
+        bullets: [
+          'Built an Arduino and Kotlin IoT device with GPS (NEO-6M), GSM (SIM800L), and vibration/tamper detection for real-time vehicle tracking and unauthorized access alerts.',
+          'Developed SMS location commands returning live latitude/longitude coordinates and verified system reliability via ANOVA testing and research defense presentation.'
+        ],
+        media: [
+          { type: 'video', src: 'smarttrack_demo.mp4', label: 'SmartTrack Live System Demo' },
+          { type: 'image', src: 'smarttrack_enclosure.jpg', label: 'Hardware Prototype Enclosure' },
+          { type: 'image', src: 'smarttrack_sms_app.jpg', label: 'Android App & SMS GPS Coordinates' },
+          { type: 'image', src: 'smarttrack_field_test.jpg', label: 'Outdoor GPS & GSM Field Testing' },
+          { type: 'image', src: 'smarttrack_testing_setup.jpg', label: 'Prototype Calibration & Testing Setup' },
+          { type: 'image', src: 'smarttrack_presentation_1.jpg', label: 'Research Defense with Panelists' },
+          { type: 'image', src: 'smarttrack_presentation_2.jpg', label: 'Research Team Poster Presentation' }
+        ]
+      },
+      {
+        num: '02',
+        category: 'logic',
+        badge: 'Digital Logic & Power',
+        title: '4-Bit Binary Counter with Pushbuttons, LEDs, and 7-Segment Display',
+        bullets: [
+          'Originally designed and coded in Verilog using Intel Quartus during FPGA laboratory coursework, then ported and implemented on an Arduino microcontroller.',
+          'Displays real-time hexadecimal counts (0–F) across both binary indicator LEDs and a 7-segment display with pushbutton increment/reset controls.'
+        ],
+        media: [
+          { type: 'video', src: 'binary_counter_7seg.mp4', label: '4-Bit Binary Counter & 7-Segment Hex Demo' }
+        ]
+      },
+      {
+        num: '03',
+        category: 'iot',
+        badge: 'IoT & Embedded',
+        title: 'NFC/RFID Reader & Stepper Motor Automated Gate Prototype',
+        bullets: [
+          'Built an access-control prototype integrating an Arduino Uno, MFRC522 RFID/NFC reader, stepper motor gate mechanism, buzzer, and status LEDs.',
+          'Paired with a custom Python Tkinter desktop GUI via serial communication to verify UID credentials and log real-time authentication status.'
+        ],
+        media: [
+          { type: 'video', src: 'nfc_reader_gate_prototype.mp4', label: 'NFC/RFID Reader & Stepper Motor Gate Demo' },
+          { type: 'video', src: 'nfc_reader_gate_demo_2.mp4', label: 'NFC Smart Gate Walkthrough — Registered ID vs Unregistered Key Fob & Web Dashboard' }
+        ]
+      },
+      {
+        num: '04',
+        category: 'iot',
+        badge: 'IoT & Embedded',
+        title: 'Arduino Mini Piano with Piezo Buzzer & Pushbuttons',
+        bullets: [
+          'Built a breadboard musical keyboard using tactile pushbuttons and a piezo buzzer programmed with Arduino tone frequencies.',
+          'Tested and performed recognizable melodies including “Smoke on the Water” and “Baby Shark.”'
+        ],
+        media: [
+          { type: 'video', src: 'piano_arduino_buzzer.mp4', label: 'Arduino Mini Piano Melody Playback' }
+        ]
+      },
+      {
+        num: '05',
+        category: 'logic',
+        badge: 'Digital Logic & Power',
+        title: 'Diode Transistor Logic (DTL) NAND and NOR Gate',
+        bullets: [
+          'Designed discrete NAND and NOR logic gates combining diodes and BJTs.',
+          'Fabricated custom PCBs from scratch using presensitized boards and chemical etching.'
+        ],
+        media: [
+          { type: 'video', src: 'dtl_nand_nor_gate.mp4', label: 'DTL NAND & NOR Custom Etched PCB Test' }
+        ]
+      },
+      {
+        num: '06',
+        category: 'logic',
+        badge: 'Digital Logic & Power',
+        title: '5V/500 mA Charger',
+        bullets: [
+          'Designed a regulated 5V, 500mA DC power supply using Zener diode regulation.',
+          'Stepped down AC voltage via transformer with filtering stages for stable DC output.'
+        ],
+        media: [
+          { type: 'video', src: 'charger_5v_1.mp4', label: '5V/500mA Power Supply Test 1' },
+          { type: 'image', src: 'charger_5v_2.jpg', label: '5V 500mA Breadboard Circuit Charging Test' },
+          { type: 'video', src: 'charger_5v_3.mp4', label: '5V/500mA Output Voltage Verification' }
+        ]
+      }
+    ];
+
+    function buildMediaCard(item, encodedGallery, index, aspectClass = 'aspect-video') {
+      const isVideo = item.type === 'video';
+      const mediaTag = isVideo
+        ? `<video
+             src="${item.src}#t=0.5"
+             muted
+             playsinline
+             preload="metadata"
+             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+             class="w-full h-full object-cover opacity-90 group-hover:opacity-100 group-hover:scale-105 transition-transform duration-300 pointer-events-none"
+           ></video>`
+        : `<img
+             src="${item.src}"
+             alt="${item.label}"
+             loading="lazy"
+             onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');"
+             class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+           />`;
+
+      return `
+        <button
+          onclick="openLightbox('${encodedGallery}', ${index})"
+          class="group relative ${aspectClass} w-full rounded-xl overflow-hidden bg-[#090808] border border-[#d6c6b8]/20 hover:border-[#d8c7b8] transition cursor-pointer text-left block"
+          title="Inspect ${item.label}"
+        >
+          ${mediaTag}
+
+          <div class="hidden absolute inset-0 flex flex-col items-center justify-center p-3 text-center bg-[#121010] text-[#e5e0dc]">
+            <i class="fa-solid ${isVideo ? 'fa-film' : 'fa-image'} text-[#d8c7b8] text-base mb-1.5"></i>
+            <span class="font-sans text-[10px] text-[#e7d8c9] break-all leading-tight">${item.src}</span>
+          </div>
+
+          <div class="absolute inset-0 bg-gradient-to-t from-[#090808]/95 via-[#090808]/15 to-transparent p-2.5 flex flex-col justify-between">
+            <div class="flex items-center justify-between">
+              <span class="px-2 py-0.5 rounded bg-[#090808]/85 border border-[#d6c6b8]/25 font-sans text-[9px] font-bold text-[#e7d8c9] uppercase">
+                ${isVideo ? 'MP4' : 'JPG'}
+              </span>
+              <span class="w-6 h-6 rounded-full bg-[#090808]/75 text-white/80 group-hover:bg-[#991b1b] group-hover:text-white flex items-center justify-center transition">
+                <i class="fa-solid fa-expand text-[9px]"></i>
+              </span>
+            </div>
+
+            ${isVideo ? `
+              <div class="self-center w-9 h-9 rounded-full bg-[#991b1b] border border-[#d8c7b8]/40 text-white flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform">
+                <i class="fa-solid fa-play text-xs ml-0.5"></i>
+              </div>
+            ` : ''}
+
+            <span class="font-sans text-[10px] text-white font-semibold line-clamp-1">${item.label}</span>
+          </div>
+        </button>
+      `;
+    }
+
+    function renderProjects(filter = 'all') {
+      const container = document.getElementById('projects-container');
+      const items = filter === 'all' ? PROJECTS : PROJECTS.filter(p => p.category === filter);
+
+      container.innerHTML = items.map(proj => {
+        const encoded = encodeURIComponent(JSON.stringify(proj.media));
+        return `
+          <article class="editorial-card rounded-2xl p-6 sm:p-7">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+              <div class="flex items-center gap-2.5">
+                <span class="font-tight text-sm font-black text-[#d8c7b8]">${proj.num}</span>
+                <span class="px-2.5 py-0.5 rounded-lg bg-[#3b0d11]/75 border border-[#d8c7b8]/30 font-sans text-[11px] font-bold text-[#e7d8c9]">
+                  ${proj.badge}
+                </span>
+              </div>
+              <span class="font-sans text-xs text-[#a8a29e]">${proj.media.length} Media Asset${proj.media.length > 1 ? 's' : ''}</span>
+            </div>
+
+            <h3 class="font-tight font-extrabold text-lg sm:text-xl text-white leading-snug">
+              ${proj.title}
+            </h3>
+
+            <ul class="mt-3 space-y-2 font-sans text-xs sm:text-sm text-[#e5e0dc]/90 leading-relaxed">
+              ${proj.bullets.map(b => `
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#d8c7b8] mt-0.5">&bull;</span>
+                  <span>${b}</span>
+                </li>
+              `).join('')}
+            </ul>
+
+            <div class="mt-5 pt-4 border-t border-[#d6c6b8]/15">
+              <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3">
+                ${proj.media.map((m, idx) => buildMediaCard(m, encoded, idx, 'aspect-video')).join('')}
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterProjects(filter) {
+      document.querySelectorAll('.pf-btn').forEach(btn => {
+        if (btn.dataset.pf === filter) {
+          btn.className = 'pf-btn px-3.5 py-2 rounded-lg bg-[#991b1b] border border-[#d8c7b8]/30 text-white font-sans text-xs font-bold cursor-pointer';
+        } else {
+          btn.className = 'pf-btn px-3.5 py-2 rounded-lg elevated-pill text-[#e5e0dc] font-sans text-xs font-bold cursor-pointer';
+        }
+      });
+      renderProjects(filter);
+    }
+
+    // 5. HONORS & AWARDS DATA & RENDERER
+    const AWARDS = [
+      {
+        group: 'champion',
+        tier: 'Champion',
+        date: 'Sep 2026',
+        title: 'Champion – Hack4Gov 5 Region X (Team CYB3RUS)',
+        issuer: 'Issued by Department of Information and Communications Technology Region X · Sep 2026',
+        bullets: [
+          'Won Champion as a member of Team CYB3RUS at the Regional Hack4Gov 2026 Capture-The-Flag Competition held in Cagayan de Oro City.'
+        ],
+        media: [
+          { type: 'image', src: 'Hack4Gov5_Team_Champion.jpg', label: 'Hack4Gov 5 Champion Team CYB3RUS' },
+          { type: 'image', src: 'Hack4Gov5_Certificate_Medal.jpg', label: 'Hack4Gov 5 Certificate & Gold Medal' },
+          { type: 'image', src: 'Hack4Gov5_Team_Discussion.jpg', label: 'Team CYB3RUS Strategy & Discussion' },
+          { type: 'image', src: 'Hack4Gov5_Solo_Action.jpg', label: 'Competing at Hack4Gov 5' }
+        ]
+      },
+      {
+        group: 'champion',
+        tier: 'Champion',
+        date: '2026',
+        title: 'Champion – ICpEP.SE CpElympics Region X (Robothon / Pitching)',
+        issuer: 'Issued by Institute of Computer Engineers of the Philippines Region X · 2026',
+        bullets: [
+          'Won Champion in the Robothon / Pitching category at the CpE Challenge Regional Student Edition alongside teammates Terence Jay Eborda and Jun Rill Relosa.'
+        ],
+        media: [
+          { type: 'image', src: 'Robothon_2026_Champion.jpg', label: 'Robothon 2026 Champion Poster' },
+          { type: 'image', src: 'Robothon_2026_Medal.jpg', label: 'Robothon 2026 Champion Medal' },
+          { type: 'image', src: 'robothon_champ_group.jpg', label: 'Robothon 2026 Champion Team with Medals' },
+          { type: 'image', src: 'robothon_solo_champ.jpg', label: 'Robothon 2026 Champion Solo Medal Portrait' },
+          { type: 'image', src: 'robothon_champ_pitch.jpg', label: 'Live Pitching Presentation at CpElympics Region X' },
+          { type: 'image', src: 'robothon_champ_discussion.jpg', label: 'Team Strategy & Prototyping Session' },
+          { type: 'image', src: 'robothon_champ_cert.jpg', label: 'ICpEP.SE Region X Official Certificates' }
+        ]
+      },
+      {
+        group: 'other',
+        tier: '1st Runner Up',
+        date: 'Mar 2025',
+        title: '1st Runner Up – ICpEP.SE Robothon CpElympics Region X',
+        issuer: 'Issued by Institute of Computer Engineers of the Philippines Region X · Mar 2025',
+        bullets: [
+          'Placed as 1st Runner Up in a highly competitive regional robotics and engineering challenge.'
+        ],
+        media: [
+          { type: 'image', src: 'Crop_Robothon_with_Medal.jpg', label: 'Robothon Medal Portrait' },
+          { type: 'image', src: 'Robothon_Team.jpg', label: 'Robothon Regional Team Photo' },
+          { type: 'image', src: 'Robothon_1strunnerup.jpg', label: 'Competing at ICpEP.SE Robothon CpElympics Region X' }
+        ]
+      },
+      {
+        group: 'other',
+        tier: '1st Runner Up',
+        date: '2022',
+        title: '1st Runner Up – Siyensikula',
+        issuer: 'Science Communication & Video Competition · 2022',
+        youtubeUrl: 'https://youtu.be/mBukECoxflA?si=r_AOR487GSO6Q4j0',
+        bullets: [
+          'Awarded 1st Runner Up for creative science communication and multimedia production ("Cryptography Using Matrices | Mathematics Siyensikula | Iligan City National High School").'
+        ],
+        media: [
+          { type: 'image', src: 'Output in youtube.jpg', label: 'Cryptography Using Matrices | Mathematics Siyensikula' },
+          { type: 'image', src: 'Siyensikula_group.jpg', label: 'Siyensikula Production Team — Iligan City National High School' }
+        ]
+      },
+      {
+        group: 'other',
+        tier: 'Leadership & Communication Awardee',
+        date: 'Jun 2026',
+        title: 'COE-SC Leadership Excellence and Beacon of Communication Awardee',
+        issuer: 'Issued by College of Engineering - Student Council, MSU-IIT · Jun 2026',
+        bullets: [
+          'Honored at Gawad Parangal (A.Y. 2025–2026) with both the Leadership Excellence Award and the Beacon of Communication Award for distinguished servant leadership as Multimedia Management Committee Chairperson and outstanding contributions to college-wide multimedia communication and public relations.'
+        ],
+        media: [
+          { type: 'image', src: 'COESC_Awards_Certificates_Medal.jpg', label: 'Leadership Excellence & Beacon of Communication Awards' },
+          { type: 'image', src: 'COESC_Multimedia_Committee.jpg', label: 'COE-SC Multimedia Management Committee Roster' },
+          { type: 'image', src: 'COESC_Palakasan_2026_Trophies.jpg', label: 'Palakasan 2026 Overall Champion Trophies' },
+          { type: 'image', src: 'COESC_Committee_Group.jpg', label: 'COE-SC Multimedia Management Committee Team' }
+        ]
+      },
+      {
+        group: 'other',
+        tier: '7th Place Finalist',
+        date: 'Nov 2025',
+        title: '7th Place – Hack4Gov 4 Region X Regionals',
+        issuer: 'Issued by Department of Information and Communications Technology · Nov 2025',
+        bullets: [
+          'Placed 7th in the regional cybersecurity and e-governance Capture-The-Flag challenge.'
+        ],
+        media: [
+          { type: 'image', src: 'Hack4Gov_Team_w_Coach_Haron.jpg', label: 'Hack4Gov 4 Team with Coach Haron Lua' },
+          { type: 'image', src: 'Hack4Gov_Certificate.jpg', label: 'Hack4Gov 4 Regional Finalist Certificate' }
+        ]
+      },
+      {
+        group: 'other',
+        tier: 'Hackathon Fellow',
+        date: 'Jun 2025',
+        title: 'Quantum Computing and Blockchain Hackathon',
+        issuer: 'Issued by Quantum Computing Society of the Philippines · Jun 2025',
+        bullets: [
+          'Gained hands-on experience applying foundational quantum computing and blockchain frameworks.'
+        ],
+        media: [
+          { type: 'image', src: 'QCSP.jpg', label: 'QCSP Hackathon Session' },
+          { type: 'image', src: 'QCSP_Certificate.jpg', label: 'QCSP Hackathon Certificate' }
+        ]
+      }
+    ];
+
+    function renderAwards(filter = 'all') {
+      const container = document.getElementById('awards-container');
+      const items = filter === 'all' ? AWARDS : AWARDS.filter(a => a.group === filter);
+
+      container.innerHTML = items.map(award => {
+        const hasMedia = award.media && award.media.length > 0;
+        const encoded = hasMedia ? encodeURIComponent(JSON.stringify(award.media)) : '';
+
+        return `
+          <article class="editorial-card rounded-2xl p-6">
+            <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+              <span class="px-2.5 py-0.5 rounded-lg bg-[#3b0d11]/75 border border-[#d8c7b8]/30 font-sans text-[11px] font-bold text-[#e7d8c9]">
+                ${award.tier}
+              </span>
+              <span class="font-sans text-xs text-[#a8a29e] font-medium">${award.date}</span>
+            </div>
+
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <h3 class="font-tight font-extrabold text-lg sm:text-xl text-white">${award.title}</h3>
+              ${award.youtubeUrl ? `
+                <a
+                  href="${award.youtubeUrl}"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="self-start sm:self-auto px-3 py-1.5 rounded-lg bg-[#991b1b] hover:bg-[#b91c1c] border border-[#d8c7b8]/40 font-sans text-[11px] font-bold text-white transition inline-flex items-center gap-2 shrink-0 shadow-md shadow-red-950/50"
+                >
+                  <i class="fa-brands fa-youtube text-xs text-[#e7d8c9]"></i>
+                  <span>Watch Final Output on YouTube</span>
+                  <i class="fa-solid fa-arrow-up-right-from-square text-[9px] text-[#e7d8c9]"></i>
+                </a>
+              ` : ''}
+            </div>
+            <p class="font-sans text-xs text-[#d8c7b8] font-semibold mt-0.5">${award.issuer}</p>
+
+            <ul class="mt-3 space-y-2 font-sans text-xs sm:text-sm text-[#e5e0dc]/90 leading-relaxed">
+              ${award.bullets.map(b => `
+                <li class="flex items-start gap-2.5">
+                  <span class="text-[#d8c7b8] mt-0.5">&bull;</span>
+                  <span>${b}</span>
+                </li>
+              `).join('')}
+            </ul>
+
+            ${hasMedia ? `
+              <div class="mt-5 pt-4 border-t border-[#d6c6b8]/15">
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                  ${award.media.map((m, idx) => buildMediaCard(m, encoded, idx, 'aspect-[4/3]')).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    function filterAwards(filter) {
+      document.querySelectorAll('.af-btn').forEach(btn => {
+        if (btn.dataset.af === filter) {
+          btn.className = 'af-btn px-3.5 py-2 rounded-lg bg-[#991b1b] border border-[#d8c7b8]/30 text-white font-sans text-xs font-bold cursor-pointer';
+        } else {
+          btn.className = 'af-btn px-3.5 py-2 rounded-lg elevated-pill text-[#e5e0dc] font-sans text-xs font-bold cursor-pointer';
+        }
+      });
+      renderAwards(filter);
+    }
+
+    // 5B. LEADERSHIP & WORK EXPERIENCE DATA & RENDERER (ORDERED + LIGHTBOX GALLERIES)
+    const LEADERSHIP = [
+      {
+        org: 'College of Engineering - Student Council',
+        role: 'Mindanao State University - Iligan Institute of Technology, Philippines · Hybrid',
+        date: 'Jun 2024 - Aug 2026',
+        subRoles: [
+          { period: 'Jan 2026 - Aug 2026', title: 'Chairperson', unit: 'Multimedia Management Committee' },
+          { period: 'Aug 2025 - Jan 2026', title: 'Undersecretary', unit: 'Multimedia Management Committee' },
+          { period: 'Jun 2024 - Aug 2025', title: 'Associate', unit: 'Publication & Documentations Committee (COE-EC)' }
+        ],
+        bullets: [
+          'Spearheaded digital content strategy, driving a <strong class="text-white font-semibold">766.2% increase in page content interactions (53.6K total interactions)</strong>.',
+          'Generated <strong class="text-white font-semibold">71.2K video views</strong> and achieved over <strong class="text-white font-semibold">26 days of total audience watch time</strong>.',
+          'Managed publication materials and supervised multimedia works for the council (formerly College of Engineering - Executive Council in A.Y. 2024–2025).'
+        ],
+        media: [
+          { type: 'image', src: 'coesc.jpg', label: 'COE-SC Multimedia Management Committee (A.Y. 2025–2026)' },
+          { type: 'image', src: 'COESC_Committee_Group.jpg', label: 'COE-SC Multimedia Management Committee Team' },
+          { type: 'image', src: 'coesc2425.jpg', label: 'COE-EC A.Y. 2024–2025 Publication & Documentations Team' }
+        ]
+      },
+      {
+        org: 'NASA Space Apps Challenge Iligan',
+        role: 'Lead Multimedia Designer & UI/UX Speaker · The New Foodega Park, Iligan City, Philippines (Virtual & In-Person)',
+        date: 'Aug 2026 - Nov 15, 2026',
+        externalLink: {
+          url: 'https://www.spaceappschallenge.org/2026/local-events/iligan-city/',
+          label: 'Official Event Page'
+        },
+        bullets: [
+          'Managed all publication materials and digital assets for the event, including designing promotional graphics, editing ambassador videos, handling live video editing during the Pre-event Workshop Series, and creating presentation slides for both the Pre-event Workshop Series and Event Proper as well as the official event primer.',
+          'Served as an official speaker for Day 2 of the Virtual Pre-Event Workshop Series (<em>“UX/UI &amp; Design Thinking”</em>) on September 13, 2026.',
+          'Assisted the core technical organizer during the Event Proper (Nov 14–15, 2026) to ensure the smooth navigation and deployment of digital assets throughout the program flow.'
+        ],
+        media: [
+          { type: 'image', src: 'nasaspaceapps.jpg', label: 'NASA Space Apps Challenge Iligan City — Speaker & Organizer Spotlight' },
+          { type: 'image', src: 'nasailg_group.jpg', label: 'NASA Space Apps Challenge Iligan Organizing Team on Stage' }
+        ]
+      },
+      {
+        org: 'my.Quantum',
+        role: 'Senior Associate · Quantum Technology Organization',
+        date: '2026 - Present',
+        bullets: [],
+        media: [
+          { type: 'image', src: 'myquantum.jpg', label: 'my.Quantum Senior Associates Roster' }
+        ]
+      },
+      {
+        org: 'Quantum Computing Society of the Philippines',
+        role: 'Operations Team Member & Host for Webinars · Solid Operations Team',
+        date: '2025 - Present',
+        bullets: [
+          'Hosted webinars and managed the regular publication and distribution of digital content and organizational materials across the official QCSP page and Substack newsletter.'
+        ],
+        media: [
+          { type: 'image', src: 'qcsp_webinar.jpg', label: 'QCSP Webinar Host Spotlight — Global Perspectives on Quantum Computing' },
+          { type: 'image', src: 'qcsp_webinarhost.jpg', label: 'Hosting QCSP Webinar with Guest Speaker Mary Fair Ruval O. Estrera' },
+          { type: 'image', src: 'qcsp_webinarhost2.jpg', label: 'Hosting QCSP Webinar — Quantum Leadership and Governance with Vincent Kimuri' },
+          { type: 'image', src: 'qcsp_webianrhost3.jpg', label: 'Hosting QCSP Webinar with Prof. Pere Juárez Vives (University of Barcelona)' },
+          { type: 'image', src: 'qcsp_Mariana_Filipova.jpg', label: 'QCSP Operations & Webinar Session' },
+          { type: 'image', src: 'qcsp_qistcon.jpg', label: 'QISTCon.PH 2026 Organizing & Volunteer Team' },
+          { type: 'image', src: 'qcsp_ADDU.jpg', label: 'Quantum Computing Society of the Philippines Team at ADDU' }
+        ]
+      },
+      {
+        org: 'Campus DEVCON 2025 Iligan',
+        role: 'Creatives Lead and Lead Learner for DEVCON Iligan · Campus Code Collab 2025: Empowering Student Innovators',
+        date: 'Aug 2025 - Nov 2025',
+        bullets: [
+          'Directed the creative vision, served as Lead Learner, and produced visual assets, publication materials, and multimedia content for the event.'
+        ],
+        media: [
+          { type: 'image', src: 'campusdevcon.jpg', label: 'Campus DEVCON Iligan 2025 Core Team' }
+        ]
+      }
+    ];
+
+    function renderLeadership() {
+      const container = document.getElementById('leadership-container');
+      if (!container) return;
+
+      container.innerHTML = LEADERSHIP.map(item => {
+        const hasMedia = item.media && item.media.length > 0;
+        const encoded = hasMedia ? encodeURIComponent(JSON.stringify(item.media)) : '';
+        const hasDetails = (item.subRoles && item.subRoles.length > 0) || (item.bullets && item.bullets.length > 0);
+
+        return `
+          <article class="editorial-card rounded-2xl p-6 relative">
+            <span class="w-3.5 h-3.5 rounded-full bg-[#991b1b] border-2 border-[#e7d8c9] ring-4 ring-[#090808] absolute -left-[32px] top-7"></span>
+            <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-2 ${hasDetails ? 'pb-4 border-b border-[#d6c6b8]/15' : ''}">
+              <div>
+                <div class="flex flex-wrap items-center gap-2.5">
+                  <h3 class="font-tight font-extrabold text-lg sm:text-xl text-white">${item.org}</h3>
+                  ${item.externalLink ? `
+                    <a
+                      href="${item.externalLink.url}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="px-2.5 py-1 rounded-lg bg-[#3b0d11]/80 border border-[#d8c7b8]/40 font-sans text-[11px] font-bold text-[#e7d8c9] hover:bg-[#991b1b] hover:text-white transition inline-flex items-center gap-1.5"
+                    >
+                      <span>${item.externalLink.label}</span>
+                      <i class="fa-solid fa-arrow-up-right-from-square text-[9px]"></i>
+                    </a>
+                  ` : ''}
+                </div>
+                <p class="font-sans text-xs sm:text-sm text-[#d8c7b8] font-semibold mt-0.5">
+                  ${item.role}
+                </p>
+              </div>
+              <span class="self-start px-3 py-1 rounded-lg elevated-pill font-sans text-xs text-[#e5e0dc] font-semibold shrink-0">
+                ${item.date}
+              </span>
+            </div>
+
+            ${item.subRoles && item.subRoles.length > 0 ? `
+              <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-4">
+                ${item.subRoles.map(sr => `
+                  <div class="elevated-pill rounded-xl p-3.5">
+                    <span class="font-sans text-[10px] text-[#d8c7b8] font-bold uppercase tracking-wider block">${sr.period}</span>
+                    <p class="font-sans text-xs font-bold text-white mt-1">${sr.title}</p>
+                    <p class="font-sans text-[11px] text-[#a8a29e]">${sr.unit}</p>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+
+            ${item.bullets && item.bullets.length > 0 ? `
+              <ul class="mt-4 space-y-2.5 font-sans text-xs sm:text-sm text-[#e5e0dc]/90 leading-relaxed">
+                ${item.bullets.map(b => `
+                  <li class="flex items-start gap-2.5">
+                    <span class="text-[#d8c7b8] mt-0.5">&bull;</span>
+                    <span>${b}</span>
+                  </li>
+                `).join('')}
+              </ul>
+            ` : ''}
+
+            ${hasMedia ? `
+              <div class="mt-5 pt-4 border-t border-[#d6c6b8]/15">
+                <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-3">
+                  ${item.media.map((m, idx) => buildMediaCard(m, encoded, idx, 'aspect-[4/3]')).join('')}
+                </div>
+              </div>
+            ` : ''}
+          </article>
+        `;
+      }).join('');
+    }
+
+    // 6. CERTIFICATES DATA & RENDERER
+    const CERTIFICATES = [
+      {
+        src: 'SpaceApps_Iligan_Cert.jpg',
+        title: 'Speaker – NASA Space Apps Challenge Iligan City Pre-Event Workshop Day 2: “UX/UI & Design Thinking”',
+        issuer: 'NASA Space Apps Challenge Iligan',
+        date: 'Issued Sep 13, 2026'
+      },
+      {
+        src: 'myisap-cert.jpg',
+        title: 'MSU-IIT Young Innovators Startup Apprenticeship Program (MYISAP)',
+        issuer: 'iDEYA: Center of Innovation and Technopreneurship @ MSU-IIT',
+        date: 'Issued Aug 2025'
+      },
+      {
+        src: 'google-io-cert.jpg',
+        title: 'Google I/O Extended CDO 2025',
+        issuer: 'GDG Cagayan de Oro',
+        date: 'Issued Aug 2025'
+      },
+      {
+        src: 'java-oop-cert.jpg',
+        title: 'CodeChum Java Object Oriented Programming',
+        issuer: 'Mindanao State University-Iligan Institute of Technology',
+        date: 'Issued Jan 2025'
+      }
+    ];
+
+    function renderCertificates() {
+      const container = document.getElementById('certificates-container');
+      const gallery = CERTIFICATES.map(c => ({ type: 'image', src: c.src, label: c.title }));
+      const encoded = encodeURIComponent(JSON.stringify(gallery));
+
+      container.innerHTML = CERTIFICATES.map((cert, idx) => `
+        <article class="editorial-card rounded-2xl p-5 flex flex-col justify-between">
+          <div>
+            ${buildMediaCard({ type: 'image', src: cert.src, label: cert.title }, encoded, idx, 'aspect-[16/10]')}
+            <div class="mt-4">
+              <span class="font-sans text-[11px] text-[#d8c7b8] font-bold uppercase tracking-wider">${cert.date}</span>
+              <h3 class="font-tight font-bold text-base sm:text-lg text-white mt-1 leading-snug">${cert.title}</h3>
+              <p class="font-sans text-xs text-[#a8a29e] mt-1">${cert.issuer}</p>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    // 7. HORIZONTAL NAVIGATION SWITCHER
+    function switchSection(sectionId, shouldScroll = false) {
+      document.querySelectorAll('.section-panel').forEach(panel => panel.classList.remove('active'));
+      const target = document.getElementById(`panel-${sectionId}`);
+      if (target) target.classList.add('active');
+
+      document.querySelectorAll('.nav-tab-btn').forEach(btn => {
+        if (btn.dataset.tab === sectionId) {
+          btn.classList.add('active');
+        } else {
+          btn.classList.remove('active');
+        }
+      });
+
+      if (shouldScroll) {
+        const root = document.getElementById('workspace-root');
+        if (root) {
+          const y = root.getBoundingClientRect().top + window.pageYOffset - 76;
+          window.scrollTo({ top: y, behavior: 'smooth' });
+        }
+      }
+    }
+
+    // 8. FULL-SCREEN MEDIA LIGHTBOX INSPECTOR
+    let lbItems = [];
+    let lbIndex = 0;
+
+    function openLightbox(encodedItems, idx) {
+      lbItems = JSON.parse(decodeURIComponent(encodedItems));
+      lbIndex = idx;
+      renderLightbox();
+      const modal = document.getElementById('media-lightbox');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function renderLightbox() {
+      const item = lbItems[lbIndex];
+      const stage = document.getElementById('lightbox-stage');
+      document.getElementById('lightbox-title').textContent = item.label;
+      document.getElementById('lightbox-file').textContent = item.src;
+      document.getElementById('lightbox-counter').textContent = `${lbIndex + 1} / ${lbItems.length}`;
+
+      if (item.type === 'video') {
+        document.getElementById('lightbox-badge').textContent = 'MP4 VIDEO';
+        stage.innerHTML = `
+          <video
+            src="${item.src}"
+            controls
+            autoplay
+            playsinline
+            class="max-h-[72vh] w-auto max-w-full rounded-xl"
+          ></video>
+        `;
+      } else {
+        document.getElementById('lightbox-badge').textContent = 'JPG PHOTO';
+        stage.innerHTML = `
+          <img
+            src="${item.src}"
+            alt="${item.label}"
+            class="max-h-[72vh] w-auto max-w-full object-contain rounded-xl"
+          />
+        `;
+      }
+    }
+
+    function stepLightbox(dir) {
+      if (!lbItems.length) return;
+      lbIndex = (lbIndex + dir + lbItems.length) % lbItems.length;
+      renderLightbox();
+    }
+
+    function closeLightbox() {
+      const modal = document.getElementById('media-lightbox');
+      document.getElementById('lightbox-stage').innerHTML = '';
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    document.addEventListener('keydown', (e) => {
+      const modal = document.getElementById('media-lightbox');
+      if (!modal.classList.contains('hidden')) {
+        if (e.key === 'Escape') closeLightbox();
+        if (e.key === 'ArrowRight') stepLightbox(1);
+        if (e.key === 'ArrowLeft') stepLightbox(-1);
+      }
+    });
+
+    // 9. TOASTS, CLIPBOARD & DIRECT MESSAGE MODAL
+    function showToast(msg) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'pointer-events-auto px-4 py-2.5 rounded-xl bg-[#121010] text-white border border-[#d8c7b8]/40 font-sans text-xs font-medium shadow-2xl flex items-center gap-2';
+      el.innerHTML = `<i class="fa-solid fa-check text-[#d8c7b8]"></i><span>${msg}</span>`;
+      container.appendChild(el);
+      setTimeout(() => el.remove(), 2800);
+    }
+
+    function copyText(value, label) {
+      const ta = document.createElement('textarea');
+      ta.value = value;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(`${label} copied to clipboard`);
+      } catch {
+        showToast(`Could not copy ${label}`);
+      }
+      document.body.removeChild(ta);
+    }
+
+    function openMessageModal() {
+      const modal = document.getElementById('message-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeMessageModal() {
+      const modal = document.getElementById('message-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function prepareFormSubmit() {
+      const sender = document.getElementById('msg-sender').value.trim() || 'Visitor';
+      const topic = document.getElementById('msg-topic').value;
+      document.getElementById('msg-subject').value = `${topic} — Message from ${sender}`;
+      document.getElementById('msg-next').value = window.location.href.split('?')[0].split('#')[0];
+      document.getElementById('msg-submit-btn').innerHTML = `<i class="fa-solid fa-spinner fa-spin text-[11px]"></i><span>Sending...</span>`;
+    }
+
+    function openMailtoFallback() {
+      const sender = document.getElementById('msg-sender').value.trim() || 'Hiring Team';
+      const topic = document.getElementById('msg-topic').value;
+      const body = document.getElementById('msg-body').value;
+      const subject = encodeURIComponent(`${topic} — From ${sender}`);
+      const mailBody = encodeURIComponent(`Dear Jumier Rey U. Cabañero,\n\n${body}\n\nBest regards,\n${sender}`);
+      window.location.href = `mailto:jumierreycabanero@gmail.com?subject=${subject}&body=${mailBody}`;
+    }
+
+    // 10. INITIALIZE ON PAGE LOAD
+    window.addEventListener('DOMContentLoaded', () => {
+      renderSkills(0);
+      renderProjects('all');
+      renderLeadership();
+      renderAwards('all');
+      renderCertificates();
+      setTimeout(runTypewriter, 1600);
+    });
+  </script>
+</body>
+</html>
